@@ -234,11 +234,12 @@ function marco() {
       MODS.map(m => '<option value="' + m + '"' + (String(S.mod) === String(m) ? ' selected' : '') + '>Módulo ' + m + (S.actual && S.actual.periodo === S.per && S.actual.modulo === m ? ' (actual)' : '') + '</option>').join('') + '</select>';
   $('#app').innerHTML = `<div class="bar"><div class="marca"><div class="ic">${LOGO}</div>${u.soloSos ? 'SOS Académico · UTEPSA' : 'Labs UTEPSA'}</div>
     <nav class="nav">${t.map(x => '<button data-p="' + x[0] + '" class="' + (x[0] === activa ? 'on' : '') + '">' + x[1] + '</button>').join('')}</nav>
-    <div class="der">${sel}${S.drive ? '<a href="' + S.drive + '" target="_blank">Abrir Drive</a>' : ''}<span>${esc(u.completo)} · ${TIPO[u.rol]}</span>
+    <div class="der"><button class="link" id="colaPill" style="display:none"></button>${sel}${S.drive ? '<a href="' + S.drive + '" target="_blank">Abrir Drive</a>' : ''}<span>${esc(u.completo)} · ${TIPO[u.rol]}</span>
     <button class="link" id="clave">Cambiar clave</button><button class="link" id="salir">Salir</button></div></div><div class="main" id="main"></div>`;
   $$('.nav button').forEach(b => b.onclick = () => go(b.dataset.p));
   $('#salir').onclick = () => salir();
   $('#clave').onclick = cambiarClave;
+  $('#colaPill').onclick = () => go('subir'); pintarCola();
   if ($('#sPer')) { $('#sPer').onchange = e => { S.per = e.target.value; go(S.pag, S.p); }; $('#sMod').onchange = e => { S.mod = e.target.value === '' ? '' : +e.target.value; go(S.pag, S.p); }; }
 }
 function cambiarClave() {
@@ -247,6 +248,8 @@ function cambiarClave() {
 }
 const PAG = {};
 async function go(pag, p) {
+  if (S.alSalir) { try { S.alSalir(); } catch (e) {} S.alSalir = null; }
+  window.onbeforeunload = null;
   S.pag = pag; S.p = p || {}; marco();
   const main = $('#main');
   try { await PAG[pag](main, S.p); } catch (e) { main.innerHTML = '<div class="aviso mal">Error: ' + esc(e.message) + '</div>'; }
@@ -329,62 +332,133 @@ function gridNotas(box, nt, ed, c) {
     <input id="pct" value="${esc(nt.pct)}" ${ed ? '' : 'disabled'} style="width:80px" inputmode="decimal"></label><span class="sub">Viene del encabezado de la planilla de la docente. Si lo cambias, se recalcula la nota final de todos.</span></div>
     <div class="tabla notas"><table><thead>${head}</thead><tbody>${nt.filas.map((f, i) => `<tr><td>${f.n}</td><td class="nom">${esc(f.nombre)}</td>${f.labs.map((x, k) => '<td>' + sel(x[0], i, k) + '</td><td>' + inp(x[1], i, k) + '</td>').join('')}<td data-prom="${i}"></td><td data-hab="${i}"></td><td data-fin="${i}"></td></tr>`).join('')}</tbody></table></div>
     <div class="sub">A = APROBADO, R = REPROBADO (en el archivo se guarda la palabra completa) · el informe solo acepta números de 0 a 100</div>
-    <div id="errs"></div>${ed ? '<button class="btn" id="guardarN" style="margin-top:10px">Guardar notas</button>' : ''}`;
+    <div id="errs"></div>${ed ? '<div class="fila" style="margin-top:10px;align-items:center"><button class="btn" id="guardarN">Guardar notas</button><span id="autoN" class="sub">Lo que escribas se guarda solo.</span></div>' : ''}`;
   const recalcular = () => {
     const pct = num($('#pct').value), errores = [];
     $('#pctT').textContent = pct || '?';
     if (!/^\d+(\.\d+)?$/.test(pct) || +pct <= 0 || +pct > 100) errores.push('El % de la nota final debe ser un número de 1 a 100.');
     nt.filas.forEach((f, i) => {
-      let s = 0, alguno = false;
+      let s = 0;
       for (let k = 0; k < L; k++) {
         const el = $(`input[data-i="${i}"][data-k="${k}"]`, box), v = el ? num(el.value) : num(f.labs[k][1]);
         const malo = v !== '' && (!/^\d+(\.\d+)?$/.test(v) || +v > 100);
         if (el) el.classList.toggle('err', malo);
         if (malo) errores.push(f.nombre + ', Lab ' + (k + 1) + ', informe dice ' + v + '. Las notas van de 0 a 100.');
-        if (v !== '' && !malo) { s += +v; alguno = true; }
+        if (v !== '' && !malo) s += +v;
       }
       const prom = s / L;
-      $(`[data-prom="${i}"]`, box).textContent = alguno ? prom.toFixed(1).replace('.', ',') : '—';
-      $(`[data-hab="${i}"]`, box).innerHTML = alguno ? (prom >= 51 ? chip('SÍ', 'ok') : chip('NO', 'mal')) : '—';
-      $(`[data-fin="${i}"]`, box).textContent = alguno && pct ? (prom * pct / 100).toFixed(1).replace('.', ',') : '—';
+      /* Un informe en blanco cuenta como 0 hasta que se llene (solo en el cálculo; el casillero sigue vacío). */
+      $(`[data-prom="${i}"]`, box).textContent = prom.toFixed(1).replace('.', ',');
+      $(`[data-hab="${i}"]`, box).innerHTML = prom >= 51 ? chip('SÍ', 'ok') : chip('NO', 'mal');
+      $(`[data-fin="${i}"]`, box).textContent = pct ? (prom * pct / 100).toFixed(1).replace('.', ',') : '—';
     });
     $('#errs', box).innerHTML = errores.length && ed ? '<div class="aviso mal">' + errores.length + ' error(es): ' + errores.slice(0, 6).map(esc).join(' · ') + (errores.length > 6 ? ' …' : '') + ' Corrígelo para poder guardar.</div>' : '';
     if ($('#guardarN', box)) $('#guardarN', box).disabled = errores.length > 0;
   };
-  $$('input[data-t="inf"]', box).forEach(el => el.oninput = () => { el.value = el.value.replace(/[^\d.,]/g, ''); recalcular(); });
-  $$('select', box).forEach(el => el.onchange = recalcular);
-  $('#pct').oninput = recalcular;
+  const leerFilas = () => nt.filas.map((f, i) => Array.from({ length: L }, (_, k) => [$(`select[data-i="${i}"][data-k="${k}"]`, box).value, num($(`input[data-i="${i}"][data-k="${k}"]`, box).value)]));
+  const foto = () => JSON.stringify({ pct: num($('#pct').value), filas: leerFilas() });
+  const estado = (t, c2) => { const e = $('#autoN', box); if (e) { e.textContent = t; e.className = 'sub ' + (c2 || ''); } };
+  const hora = () => new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+  const KEY = 'notas_' + c.clave;
+  let guardado = foto(), tAuto = null, enCurso = false;
+  /* Borrador: todo lo que escribes se guarda al momento en este navegador, y a los 2 segundos sin escribir
+     se guarda solo en la planilla. Si cierras o cambias de pantalla sin guardar, no se pierde nada. */
+  const borrador = () => { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: foto() })); } catch (e) {} };
+  const sinBorrador = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+  const subirAuto = async () => {
+    clearTimeout(tAuto); tAuto = null;
+    const ahora = foto(); if (ahora === guardado) { sinBorrador(); return; }
+    if ($('#guardarN', box) && $('#guardarN', box).disabled) { estado('Borrador guardado en este equipo. Corrige los errores para que se guarde en la planilla.', 'av'); return; }
+    if (enCurso) { tAuto = setTimeout(subirAuto, 1500); return; }
+    enCurso = true; estado('Guardando…');
+    try {
+      const d = JSON.parse(ahora), r = await call('apiGuardarNotas', S.token, c.clave, d.filas, d.pct);
+      if (r && r.ok) { guardado = ahora; MEM.clear(); if (foto() === ahora) sinBorrador(); estado('✓ Guardado automáticamente a las ' + hora(), 'ok'); }
+      else estado('Borrador guardado en este equipo (' + ((r && r.error) || 'no se pudo guardar') + ').', 'av');
+    } catch (e) { estado('Sin conexión: el borrador quedó en este equipo y se guarda cuando vuelvas a escribir.', 'av'); }
+    finally { enCurso = false; }
+  };
+  const cambio = () => { if (!ed) return; borrador(); estado('Cambios sin guardar…'); clearTimeout(tAuto); tAuto = setTimeout(subirAuto, 2000); };
+  if (ed) {
+    let b = null; try { b = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (b && b.d !== guardado) {
+      const d = JSON.parse(b.d);
+      $('#pct').value = d.pct;
+      d.filas.forEach((f, i) => f.forEach((x, k) => { const se = $(`select[data-i="${i}"][data-k="${k}"]`, box), ie = $(`input[data-i="${i}"][data-k="${k}"]`, box); if (se) se.value = x[0]; if (ie) ie.value = x[1]; }));
+      $('#errs', box).insertAdjacentHTML('beforebegin', '<div class="aviso av" id="recup">Recuperé lo que escribiste el ' + new Date(b.t).toLocaleString('es') + ' y no se había guardado. Se guarda solo en unos segundos. <button class="link" id="descartar">Descartar borrador</button></div>');
+      $('#descartar', box).onclick = () => { sinBorrador(); go('curso', { clave: c.clave }); };
+      tAuto = setTimeout(subirAuto, 2000);
+    } else if (b) sinBorrador();
+    S.alSalir = () => { if (tAuto || foto() !== guardado) subirAuto(); };
+    window.onbeforeunload = () => foto() !== guardado ? (borrador(), 'Hay notas sin guardar') : undefined;
+  }
+  $$('input[data-t="inf"]', box).forEach(el => el.oninput = () => { el.value = el.value.replace(/[^\d.,]/g, ''); recalcular(); cambio(); });
+  $$('select', box).forEach(el => el.onchange = () => { recalcular(); cambio(); });
+  $('#pct').oninput = () => { recalcular(); cambio(); };
   recalcular();
   if ($('#guardarN', box)) $('#guardarN', box).onclick = async () => {
-    const filas = nt.filas.map((f, i) => Array.from({ length: L }, (_, k) => [$(`select[data-i="${i}"][data-k="${k}"]`, box).value, num($(`input[data-i="${i}"][data-k="${k}"]`, box).value)]));
-    const r = await api('apiGuardarNotas', c.clave, filas, num($('#pct').value));
+    clearTimeout(tAuto); tAuto = null;
+    const ahora = foto(), d = JSON.parse(ahora);
+    const r = await api('apiGuardarNotas', c.clave, d.filas, d.pct);
     if (r.errores) return $('#errs', box).innerHTML = '<div class="aviso mal">' + r.errores.map(esc).join('<br>') + '</div>';
-    if (!err(r)) { toast('Notas guardadas.'); go('curso', { clave: c.clave }); }
+    if (!err(r)) { guardado = ahora; sinBorrador(); toast('Notas guardadas.'); go('curso', { clave: c.clave }); }
   };
 }
 
 /* ============================== SUBIR LISTA O FOTO ============================== */
+/* Cola de subidas: cada archivo pasa por Subiendo → Subido, leyendo… → Leído (con los datos).
+   La lectura con Claude va por detrás: puedes seguir subiendo o irte a otra pantalla.
+   Arriba, en la barra, se ve cuántos faltan. */
+S.cola = [];
+let colaOcupada = false;
+function pintarCola() {
+  const lista = S.cola, pend = lista.filter(x => x.estado === 'subiendo' || x.estado === 'leyendo').length;
+  const pill = $('#colaPill'); if (pill) { pill.style.display = pend ? '' : 'none'; pill.textContent = '⏳ Leyendo ' + pend + ' archivo' + (pend > 1 ? 's' : '') + '…'; }
+  $$('[data-cola]').forEach(box => {
+    box.innerHTML = lista.map((x, n) => {
+      const r = x.r || {};
+      if (x.estado === 'subiendo') return `<div class="card"><h3>${esc(x.nombre)}</h3>${chip('Subiendo…', 'nar')}</div>`;
+      if (x.estado === 'leyendo') return `<div class="card"><h3>${esc(x.nombre)}</h3>${chip('Subido ✓', 'ok')} ${chip(x.turno ? 'Leyendo con Claude…' : 'En espera para leer', 'av')}<div class="sub" style="margin-top:6px">Puedes seguir subiendo o ir a otra pantalla. Si cierras la página, el sistema lo termina solo en unos minutos.</div></div>`;
+      if (x.estado === 'error') return `<div class="card"><h3>${esc(x.nombre)}</h3><div class="aviso ${r.pendiente ? 'av' : 'mal'}">${esc(r.error || 'Error')}</div></div>`;
+      return `<div class="card"><h3>${/^Curso|^Foto|^Lista/.test(r.resultado) ? 'Leído ✓' : esc(r.resultado)}</h3><div>Subiste: ${esc(r.original)}</div><div>Ahora se llama: <b>${esc(r.nuevoNombre)}</b></div>
+        <div class="sub">Guardado en: ${esc(r.carpeta)}</div><div class="sub">${esc(r.resultado)}</div>${r.curso ? '<button class="btn sec peq" data-c="' + esc(r.curso.clave) + '" style="margin-top:8px">Ver el curso</button>' : ''}</div>`;
+    }).reverse().join('');
+    $$('[data-c]', box).forEach(b => b.onclick = () => go('curso', { clave: b.dataset.c }));
+  });
+}
+async function leerCola() {   // de a uno, para no pelear por el candado del servidor
+  if (colaOcupada) return; colaOcupada = true;
+  try {
+    let x;
+    while ((x = S.cola.find(y => y.estado === 'leyendo'))) {
+      x.turno = true; pintarCola();
+      try { x.r = await call('apiProcesarSubida', S.token, x.id); } catch (e) { x.r = { error: 'Se cortó la conexión. El sistema lo termina solo en unos minutos (revisa HISTORIAL).', pendiente: true }; }
+      x.estado = x.r && x.r.error ? 'error' : 'leido'; MEM.clear(); pintarCola();
+      if (x.estado === 'leido') toast('Leído: ' + x.nombre);
+    }
+  } finally { colaOcupada = false; }
+}
+async function subirArchivos(files) {
+  const nuevos = files.map(fl => ({ fl, nombre: fl.name, estado: 'subiendo' }));
+  S.cola.push(...nuevos); pintarCola();
+  for (const x of nuevos) {
+    try { const f = await leer(x.fl); x.r = await call('apiSubir', S.token, f.nombre, f.mime, f.b64); }
+    catch (e) { x.r = { error: e.message || String(e) }; }
+    delete x.fl;
+    if (x.r && x.r.subido) { x.id = x.r.id; x.estado = 'leyendo'; } else x.estado = 'error';
+    pintarCola(); leerCola();
+  }
+}
+window.addEventListener('beforeunload', e => { if (S.cola.some(x => x.estado === 'subiendo')) { e.preventDefault(); e.returnValue = 'Todavía se están subiendo archivos'; } });
 PAG.subir = async (main, p) => {
   main.innerHTML = `<button class="link" id="volver">‹ Cursos</button><h1 style="margin-top:8px">Subir lista o foto</h1>
-    <div class="sub">Con el nombre que sea: el sistema lee de qué curso es y lo guarda donde corresponde.</div>
+    <div class="sub">Con el nombre que sea: el sistema lee de qué curso es y lo guarda donde corresponde. Mientras lo lee, puedes seguir trabajando.</div>
     <div class="grid2" style="margin-top:16px"><div class="card"><h2>Lista de estudiantes (PDF)</h2><div class="drop" id="dL">Arrastra aquí el PDF que mandó la ingeniera, o haz clic para elegirlo<br><span class="sub">Puedes subir varios a la vez</span></div></div>
-    <div class="card"><h2>Foto de la hoja de asistencia firmada</h2><div class="drop" id="dF">Arrastra aquí las fotos, o haz clic para elegirlas<br><span class="sub">Puedes subir varias a la vez</span></div></div></div><div id="res"></div>`;
+    <div class="card"><h2>Foto de la hoja de asistencia firmada</h2><div class="drop" id="dF">Arrastra aquí las fotos, o haz clic para elegirlas<br><span class="sub">Puedes subir varias a la vez</span></div></div></div><div id="res" data-cola></div>`;
   $('#volver').onclick = () => go('cursos');
-  const subir = async files => {
-    for (const fl of files) {
-      let f; try { f = await leer(fl); } catch (e) { toast(e.message); continue; }
-      api.txt = 'Leyendo ' + fl.name + '…';
-      const r = await api('apiSubir', f.nombre, f.mime, f.b64);
-      const div = document.createElement('div'); div.className = 'card';
-      div.innerHTML = r.error ? `<h3>${esc(fl.name)}</h3><div class="aviso mal">${esc(r.error)}</div>`
-        : `<h3>${/^Curso|^Foto|^Lista/.test(r.resultado) ? 'Listo ✓' : esc(r.resultado)}</h3><div>Subiste: ${esc(r.original)}</div><div>Ahora se llama: <b>${esc(r.nuevoNombre)}</b></div>
-          <div class="sub">Guardado en: ${esc(r.carpeta)}</div><div class="sub">${esc(r.resultado)}</div>${r.curso ? '<button class="btn sec peq" data-c="' + esc(r.curso.clave) + '" style="margin-top:8px">Ver el curso</button>' : ''}`;
-      $('#res').prepend(div);
-      const b = $('[data-c]', div); if (b) b.onclick = () => go('curso', { clave: b.dataset.c });
-    }
-  };
-  zona($('#dL'), 'application/pdf', true, subir);
-  zona($('#dF'), 'image/*', true, subir);
+  zona($('#dL'), 'application/pdf', true, subirArchivos);
+  zona($('#dF'), 'image/*', true, subirArchivos);
+  pintarCola();
 };
 
 /* ============================== INFORME DE PRÁCTICAS ============================== */
@@ -654,13 +728,8 @@ PAG.prog = async (main, p) => {
       S.per = d.periodo; S.mod = d.modulo; if (S.periodos.indexOf(d.periodo) < 0) S.periodos.unshift(d.periodo); go('prog');
     };
   });
-  zona($('#dL'), 'application/pdf', true, async fs => {
-    for (const fl of fs) {
-      const f = await leer(fl); api.txt = 'Leyendo ' + fl.name + '…';
-      const y = await api('apiSubir', f.nombre, f.mime, f.b64);
-      $('#resL').insertAdjacentHTML('afterbegin', '<div class="lab"><span>' + esc(fl.name) + '</span>' + (y.error ? chip(y.error, 'mal') : chip(y.resultado, 'ok')) + '</div>');
-    }
-  });
+  $('#resL').setAttribute('data-cola', ''); pintarCola();
+  zona($('#dL'), 'application/pdf', true, subirArchivos);
 };
 
 /* ============================== PANEL ============================== */
