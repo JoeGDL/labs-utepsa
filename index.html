@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="theme-color" content="#E15616">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Ciencias Básicas - UTEPSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --nar:#E15616; --btn:#C2470F; --btn2:#A33A0C; --txt:#2A211C; --sub:#6B5D53; --bg:#FAF7F5; --card:#FFFFFF;
+  --line:#E8DDD5; --line2:#CDBFB5; --suave:#FCE9DE; --ok:#2E7D32; --okbg:#E6F4E7; --mal:#B3261E; --malbg:#FDECEA; --av:#8A5A00; --avbg:#FFF4D6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif}
+a{color:var(--btn2)} a:hover{color:#7A2B08}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0 0 10px} h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--sub);font-size:13px}
+.bar{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--nar)}
+.marca .ic{width:34px;height:34px;border-radius:9px;background:var(--nar);display:flex;align-items:center;justify-content:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav button{background:none;border:0;padding:8px 12px;border-radius:8px;font:600 14px Inter,sans-serif;color:var(--sub);cursor:pointer}
+.nav button.on{background:var(--suave);color:var(--btn2)}
+.nav button:hover{color:var(--txt)}
+.der{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;background:#fff}
+textarea{width:100%;min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--nar);outline-offset:0;border-color:var(--nar)}
+.main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.fila{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{background:var(--btn);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#A33A0C;color:#fff}
+.btn.sec{background:#fff;color:var(--btn2);border:1px solid var(--line2)} .btn.sec:hover{background:var(--suave)}
+.btn.peq{padding:5px 10px;font-size:13px}
+.btn:disabled,.btn.off{background:#D9CFC8;color:#fff;cursor:not-allowed;border-color:#D9CFC8}
+.btn.sec:disabled{background:#F3EEEA;color:#A99A8F}
+.link{background:none;border:0;color:var(--btn2);font:600 14px Inter,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--sub);text-align:left;padding:8px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer} tr.click:hover td{background:#FFF8F4}
+.tabla{overflow-x:auto}
+.chip{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;background:#F1EAE5;color:var(--sub);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)} .chip.mal{background:var(--malbg);color:var(--mal)} .chip.av{background:var(--avbg);color:var(--av)} .chip.nar{background:var(--suave);color:var(--btn2)}
+.aviso{border-radius:10px;padding:10px 14px;font-size:14px;margin:8px 0}
+.aviso.mal{background:var(--malbg);color:var(--mal)} .aviso.av{background:var(--avbg);color:var(--av)} .aviso.ok{background:var(--okbg);color:var(--ok)} .aviso.info{background:var(--suave);color:var(--btn2)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:28px} .kpi span{color:var(--sub);font-size:13px}
+.drop{border:2px dashed var(--line2);border-radius:12px;padding:26px;text-align:center;color:var(--sub);cursor:pointer;background:#fff}
+.drop:hover,.drop.sobre{border-color:var(--nar);background:#FFF8F4}
+.barras .b{display:grid;grid-template-columns:minmax(150px,240px) 1fr 50px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+.barras .t{background:#F1EAE5;border-radius:6px;height:14px;overflow:hidden;display:flex}
+.barras .t i{display:block;height:100%;background:var(--nar)} .barras .t i.q{background:#8C3A12} .barras .t i.no{background:#E7C2AE}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff}
+.notas input{width:62px;padding:4px 6px;text-align:center} .notas select{padding:4px 4px}
+.notas td,.notas th{padding:4px 6px;text-align:center} .notas td.nom{text-align:left;white-space:nowrap}
+.notas .err{border-color:var(--mal);background:var(--malbg)}
+.modal{position:fixed;inset:0;background:rgba(42,33,28,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal .card{max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--txt);color:#fff;padding:10px 18px;border-radius:10px;z-index:30;font-size:14px;max-width:90vw}
+.carga{position:fixed;inset:0;background:rgba(250,247,245,.6);display:flex;align-items:center;justify-content:center;z-index:25;font-weight:600;color:var(--btn2)}
+.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:10px} .campo label{font-size:13px;font-weight:600}
+.pasos{display:flex;gap:10px;flex-wrap:wrap} .op{flex:1 1 220px;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+.op.on{border-color:var(--nar);background:#FFF8F4}
+.mini{width:110px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.soloVer{background:var(--suave);color:var(--btn2);border-radius:10px;padding:8px 14px;font-size:14px;margin-bottom:12px;font-weight:600}
+.vacio{color:var(--sub);padding:18px;text-align:center}
+.login{min-height:100vh;display:flex;flex-wrap:wrap}
+.login .izq{flex:1 1 420px;background:var(--nar);color:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.login .der2{flex:1 1 420px;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+@media (max-width:700px){.bar{padding:8px 12px}.main{padding:16px 12px}.login .izq{padding:36px 24px}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<script>window.API_URL = 'https://script.google.com/macros/s/AKfycbwYseU7Lacx_n_T64ok8UfWn-Orn58p9IfGlOTe8X2-pfD_gg2G4MOZSRQEqZXIU8yN/exec';</script>
+<script>
+/* ======================================================================
+   Página del Laboratorio de Ciencias Básicas - UTEPSA (versión alfa)
+   Todo pasa por google.script.run hacia Web.gs / Sos.gs
+   ====================================================================== */
+const S = { token: null, u: null, actual: null, per: '', mod: '', periodos: [], pag: '', p: {}, drive: '', panelLab: '' };
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MODS = [0, 1, 2, 3, 4, 5];
+const LOGO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg>';
+
+/* Si la página está publicada fuera de Google (window.API_URL), habla con el script por fetch sin cookies:
+   así no le afecta tener varias cuentas de Google abiertas (/u/1/). Dentro de Google usa google.script.run. */
+function call(fn, ...args) {
+  const fin = (r, ok, mal) => { if (r && r.sesion === false) { salir(true); mal(new Error(r.error)); } else ok(r); };
+  if (window.API_URL) return fetch(window.API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) })
+    .then(r => { if (!r.ok) throw new Error('El servidor respondió ' + r.status); return r.json(); })
+    .then(r => new Promise((ok, mal) => fin(r, ok, mal)));
+  return new Promise((ok, mal) => google.script.run
+    .withSuccessHandler(r => fin(r, ok, mal))
+    .withFailureHandler(e => mal(e))[fn](...args));
+}
+let cargas = 0;
+function cargando(on, txt) {
+  cargas += on ? 1 : -1; let c = $('#carga');
+  if (cargas > 0 && !c) { c = document.createElement('div'); c.id = 'carga'; c.className = 'carga'; document.body.appendChild(c); }
+  if (c) { if (cargas > 0) c.textContent = txt || 'Un momento…'; else c.remove(); }
+}
+/* Memoria de la página: lo que solo se consulta se guarda 2 minutos, así volver a una pantalla ya vista es instantáneo.
+   Cualquier cambio (guardar, subir, generar…) borra la memoria para no mostrar datos viejos. */
+const SOLO_LEER = ['apiCursos', 'apiCurso', 'apiCuentas', 'apiProgramacion', 'apiPanel', 'apiHistorico', 'apiSos', 'apiSosMio', 'apiAsignar', 'apiCronograma', 'apiInforme', 'apiMiniaturas'];
+const MEM = new Map(), MEM_MS = 120000;
+async function api(fn, ...args) {
+  const leer = SOLO_LEER.includes(fn), k = leer ? fn + JSON.stringify(args) : '';
+  if (leer) { const m = MEM.get(k); if (m && Date.now() - m.t < MEM_MS) { api.txt = ''; return JSON.parse(m.r); } }
+  else MEM.clear();
+  cargando(true, api.txt); api.txt = '';
+  try { const r = await call(fn, S.token, ...args); if (leer && r && !r.error) MEM.set(k, { t: Date.now(), r: JSON.stringify(r) }); return r; }
+  catch (e) { toast('Algo falló: ' + (e.message || e)); return { error: e.message || String(e) }; }
+  finally { cargando(false); }
+}
+function toast(m, ms) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 4500); }
+function bajar(f) {
+  if (!f || !f.b64) return;
+  const bin = atob(f.b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([a], { type: f.mime })), l = document.createElement('a');
+  l.href = url; l.download = f.nombre; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function blobUrl(b64, mime) { const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([a], { type: mime })); }
+function leer(file) {
+  return new Promise((ok, mal) => {
+    if (file.size > 25 * 1024 * 1024) return mal(new Error(file.name + ' pesa más de 25 MB'));
+    const r = new FileReader(); r.onload = () => ok({ nombre: file.name, mime: file.type || (/\.docx$/i.test(file.name) ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : /\.xlsx$/i.test(file.name) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/octet-stream'), b64: String(r.result).split(',')[1] });
+    r.onerror = () => mal(r.error); r.readAsDataURL(file);
+  });
+}
+function elegir(accept, multiple) {
+  return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multiple; i.onchange = () => ok(Array.from(i.files)); i.click(); });
+}
+function zona(el, accept, multiple, alSoltar) {   // recuadro para arrastrar o hacer clic
+  el.onclick = async () => { const f = await elegir(accept, multiple); if (f.length) alSoltar(f); };
+  el.ondragover = e => { e.preventDefault(); el.classList.add('sobre'); };
+  el.ondragleave = () => el.classList.remove('sobre');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('sobre'); const f = Array.from(e.dataTransfer.files); if (f.length) alSoltar(multiple ? f : [f[0]]); };
+}
+function modal(html, alAbrir) {
+  const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="card">' + html + '</div>';
+  m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m);
+  $$('[data-cerrar]', m).forEach(b => b.onclick = () => m.remove());
+  if (alAbrir) alAbrir(m, () => m.remove());
+  return m;
+}
+function confirmar(texto) {
+  return new Promise(ok => modal('<h2>¿Seguro?</h2><p>' + texto + '</p><div class="fila"><button class="btn" id="si">Sí, seguir</button><button class="btn sec" data-cerrar>Cancelar</button></div>',
+    (m, cerrar) => { $('#si', m).onclick = () => { cerrar(); ok(true); }; $$('[data-cerrar]', m).forEach(b => b.addEventListener('click', () => ok(false))); }));
+}
+const chip = (t, c) => '<span class="chip ' + (c || '') + '">' + esc(t) + '</span>';
+const estadoChip = e => chip(e, e === 'Finalizado' ? 'ok' : e === 'En revisión' ? 'av' : e === 'Anulado' ? 'mal' : 'nar');
+const semTxt = p => p ? 'Semestre ' + p.slice(-1) + ' · ' + p.slice(0, 4) : '';
+function err(r) { if (r && r.error) { toast(r.error, 7000); return true; } return false; }
+function barras(lista, max, clase) {
+  if (!lista || !lista.length) return '<div class="vacio">Todavía no hay datos.</div>';
+  max = max || Math.max(...lista.map(x => x.n || 0), 1);
+  return '<div class="barras">' + lista.map(x => '<div class="b"><span>' + esc(x.nombre) + '</span><div class="t"><i class="' + (clase || '') + '" style="width:' + Math.round((x.n || 0) * 100 / max) + '%"></i></div><b>' + esc(x.txt != null ? x.txt : x.n) + '</b></div>').join('') + '</div>';
+}
+
+/* ============================== ENTRAR ============================== */
+function vistaLogin(msg) {
+  $('#app').innerHTML = `<div class="login"><div class="izq">
+    <div style="width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center">${LOGO.replace(/#fff/g, '#E15616').replace('20" height="20', '34" height="34')}</div>
+    <div style="font-size:40px;font-weight:700;line-height:1.15;margin-top:8px">Laboratorio de<br>Ciencias Básicas</div>
+    <div style="font-size:20px;font-weight:600">Física y Química · UTEPSA</div>
+    <div style="font-size:18px;font-weight:600;max-width:420px;margin-top:12px">Sube las listas y las fotos de asistencia. El sistema arma las notas, las hojas para imprimir y las estadísticas.</div></div>
+    <div class="der2"><form id="f" style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px">
+    <div style="font-size:26px;font-weight:700">Entrar</div>
+    ${msg ? '<div class="aviso mal">' + esc(msg) + '</div>' : ''}
+    <div class="campo"><label for="u">Usuario</label><input id="u" autocomplete="username" style="height:46px" placeholder="Ej.: Joe"></div>
+    <div class="campo"><label for="c">Clave</label><input id="c" type="password" autocomplete="current-password" style="height:46px"><span class="sub">La clave de 6 números que te llegó a tu correo.</span></div>
+    <button class="btn" style="height:48px;justify-content:center;font-size:16px">Entrar</button>
+    <button type="button" class="link" id="olv">Olvidé mi clave (me llega una nueva al correo)</button>
+    <div class="sub" style="border-top:1px solid var(--line);padding-top:14px">Solo cuentas activas del semestre. Las activa el administrativo del lab.</div></form></div></div>`;
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); const u = $('#u').value.trim(), c = $('#c').value.trim(); if (!u || !c) return;
+    cargando(true, 'Entrando…');
+    try { const r = await call('apiEntrar', u, c); if (r.error) return vistaLogin(r.error); S.token = r.token; try { sessionStorage.setItem('labs_t', r.token); } catch (x) {} await iniciar(); }
+    catch (x) { vistaLogin('No se pudo entrar: ' + x.message); } finally { cargando(false); }
+  };
+  $('#olv').onclick = async () => {
+    const u = $('#u').value.trim(); if (!u) return toast('Escribe tu usuario primero.');
+    await call('apiOlvide', u); toast('Si el usuario existe, le llegó una clave nueva a su correo.', 6000);
+  };
+}
+async function iniciar() {
+  const r = await api('apiInicio'); if (err(r)) return vistaLogin();
+  S.u = r.usuario; S.actual = r.actual; S.periodos = r.periodos; S.drive = r.drive;
+  S.per = r.actual.periodo || S.u.periodo; S.mod = r.actual.modulo;
+  if (S.periodos.indexOf(S.per) < 0) S.periodos.unshift(S.per);
+  const t = tabs(); go(t[0][0]);
+  if (r.faltaCalendario) toast('Falta subir el calendario UTEPSA de este año (Cuentas › Calendario).', 7000);
+}
+async function salir(silencio) {
+  if (S.token && !silencio) call('apiSalir', S.token).catch(() => {});
+  S.token = null; S.u = null; MEM.clear(); try { sessionStorage.removeItem('labs_t'); } catch (x) {}
+  vistaLogin(silencio ? 'Tu sesión terminó. Vuelve a entrar.' : '');
+}
+
+/* ============================== MARCO (barra de arriba) ============================== */
+function tabs() {
+  const u = S.u;
+  if (u.soloSos) return [['sosMis', 'Mis informes'], ['sosHacer', 'Hacer informe']];
+  if (u.ing) return [['panel', 'Panel'], ['cuentas', 'Cuentas'], ['prog', 'Programación'], ['cursos', 'Lab'], ['sos', 'SOS'], ['hist', 'Histórico']];
+  const t = u.admin ? [['cursos', 'Cursos'], ['cuentas', 'Cuentas'], ['prog', 'Programación'], ['panel', 'Panel'], ['sos', 'SOS'], ['hist', 'Histórico']]
+    : [['cursos', 'Mis cursos'], ['hist', 'Histórico']];
+  if (u.sos) t.push(['sosMis', 'Mi SOS']);
+  return t;
+}
+const TIPO = { admin: 'Administrativo', beca: 'Beca', ing: 'Ingeniera', sos: 'Ayudante SOS' };
+function marco() {
+  const u = S.u, t = tabs(), activa = { curso: 'cursos', subir: 'cursos', informe: 'cursos', crono: 'cursos', sosHacer: u.soloSos ? 'sosHacer' : 'sosMis' }[S.pag] || S.pag;
+  const sel = u.soloSos ? '<span>' + semTxt(u.periodo) + '</span>'
+    : '<select id="sPer" aria-label="Semestre">' + S.periodos.map(p => '<option value="' + p + '"' + (p === S.per ? ' selected' : '') + '>' + semTxt(p) + '</option>').join('') + '</select>' +
+      '<select id="sMod" aria-label="Módulo"><option value=""' + (S.mod === '' ? ' selected' : '') + '>Todos los módulos</option>' +
+      MODS.map(m => '<option value="' + m + '"' + (String(S.mod) === String(m) ? ' selected' : '') + '>Módulo ' + m + (S.actual && S.actual.periodo === S.per && S.actual.modulo === m ? ' (actual)' : '') + '</option>').join('') + '</select>';
+  $('#app').innerHTML = `<div class="bar"><div class="marca"><div class="ic">${LOGO}</div>${u.soloSos ? 'SOS Académico · UTEPSA' : 'Labs UTEPSA'}</div>
+    <nav class="nav">${t.map(x => '<button data-p="' + x[0] + '" class="' + (x[0] === activa ? 'on' : '') + '">' + x[1] + '</button>').join('')}</nav>
+    <div class="der">${sel}${S.drive ? '<a href="' + S.drive + '" target="_blank">Abrir Drive</a>' : ''}<span>${esc(u.completo)} · ${TIPO[u.rol]}</span>
+    <button class="link" id="clave">Cambiar clave</button><button class="link" id="salir">Salir</button></div></div><div class="main" id="main"></div>`;
+  $$('.nav button').forEach(b => b.onclick = () => go(b.dataset.p));
+  $('#salir').onclick = () => salir();
+  $('#clave').onclick = cambiarClave;
+  if ($('#sPer')) { $('#sPer').onchange = e => { S.per = e.target.value; go(S.pag, S.p); }; $('#sMod').onchange = e => { S.mod = e.target.value === '' ? '' : +e.target.value; go(S.pag, S.p); }; }
+}
+function cambiarClave() {
+  modal('<h2>Cambiar clave</h2><div class="campo"><label>Clave actual</label><input type="password" id="ca"></div><div class="campo"><label>Clave nueva (mínimo 6, sin espacios)</label><input type="password" id="cn"></div><div class="fila"><button class="btn" id="ok">Guardar</button><button class="btn sec" data-cerrar>Cancelar</button></div>',
+    (m, cerrar) => $('#ok', m).onclick = async () => { const r = await api('apiCambiarClave', $('#ca', m).value, $('#cn', m).value); if (!err(r)) { cerrar(); toast('Clave cambiada.'); } });
+}
+const PAG = {};
+async function go(pag, p) {
+  S.pag = pag; S.p = p || {}; marco();
+  const main = $('#main');
+  try { await PAG[pag](main, S.p); } catch (e) { main.innerHTML = '<div class="aviso mal">Error: ' + esc(e.message) + '</div>'; }
+  window.scrollTo(0, 0);
+}
+
+/* ============================== CURSOS ============================== */
+PAG.cursos = async (main) => {
+  const r = await api('apiCursos', S.per, S.mod); if (err(r)) return;
+  const u = S.u, filtro = S.p.filtro || (u.beca ? 'todos' : 'todos');
+  let lista = r.cursos;
+  if (filtro === 'mios') lista = lista.filter(c => c.mio || c.apoyoMio);
+  else if (filtro !== 'todos') lista = lista.filter(c => c.auxiliar === filtro);
+  const pend = r.cursos.filter(c => c.labs.some(l => !l.foto) && c.fotosLeidas > 0).length, planillas = r.cursos.filter(c => c.estado === 'En revisión').length;
+  main.innerHTML = `${r.soloVer ? '<div class="soloVer">Solo para ver. Lo editan los administrativos y los becas.</div>' : ''}
+    <div class="fila" style="justify-content:space-between;margin-bottom:14px"><div><h1>${u.beca ? 'Mis cursos' : 'Cursos'}</h1><div class="sub">${semTxt(S.per)}${S.mod === '' ? ' · todos los módulos' : ' · Módulo ' + S.mod}</div></div>
+    <div class="fila">${u.admin ? '<select id="fil"><option value="todos">Todos los cursos</option><option value="mios">Solo los míos</option>' + r.auxiliares.map(a => '<option>' + esc(a) + '</option>').join('') + '</select>' : ''}
+    ${r.soloVer ? '' : '<button class="btn" id="subL">Subir lista</button><button class="btn sec" id="subF">Subir foto de asistencia</button>'}</div></div>
+    <div class="card tabla">${lista.length ? `<table><thead><tr><th>Materia</th><th>Grupo</th><th>Docente</th><th>Auxiliar</th><th>Est.</th><th>Labs</th><th>Estado</th><th></th></tr></thead><tbody>
+    ${lista.map(c => `<tr class="click" data-c="${esc(c.clave)}"><td><b>${esc(c.materia)}</b><div class="sub">${c.quimica ? 'Química' : 'Física'} · Mód ${c.modulo}</div></td><td>${esc(c.grupo)}</td><td>${esc(c.docente)}</td>
+      <td>${esc(c.auxiliar)}${c.apoyo ? '<div class="sub">apoyo: ' + esc(c.apoyo) + '</div>' : ''}</td><td>${c.inscritos}</td>
+      <td>${c.labs.map(l => l.foto ? chip(l.n + ' ✓', 'ok') : chip(String(l.n))).join(' ')}</td><td>${estadoChip(c.estado)}</td><td>›</td></tr>`).join('')}</tbody></table>`
+      : '<div class="vacio">No hay cursos aquí todavía. Se crean solos cuando se sube la lista de estudiantes (PDF de Admisiones).</div>'}</div>
+    <div class="grid3"><div class="kpi"><b>${pend}</b><span>cursos con fotos pendientes</span></div><div class="kpi"><b>${planillas}</b><span>cursos en revisión (faltan documentos)</span></div>
+    <div class="kpi"><span>Materias de otros módulos y semestres</span><div><button class="link" id="hist">Histórico de materias ›</button></div></div></div>`;
+  $$('tr[data-c]', main).forEach(tr => tr.onclick = () => go('curso', { clave: tr.dataset.c }));
+  if ($('#fil')) { $('#fil').value = filtro; $('#fil').onchange = e => go('cursos', { filtro: e.target.value }); }
+  if ($('#subL')) { $('#subL').onclick = () => go('subir', { tipo: 'lista' }); $('#subF').onclick = () => go('subir', { tipo: 'foto' }); }
+  $('#hist').onclick = () => go('hist');
+};
+
+/* ============================== UN CURSO ============================== */
+PAG.curso = async (main, p) => {
+  const r = await api('apiCurso', p.clave); if (err(r)) return;
+  const c = r.curso, nt = r.notas, ed = r.puedeEditar;
+  const labsHtml = c.labs.map(l => `<div class="lab"><div><b>Lab ${l.n}${l.nombre ? ' · ' + esc(l.nombre) : ''}</b><div class="sub">${l.foto ? esc([l.fecha, l.hora].filter(Boolean).join(' · ')) + ' · ' + l.firmaron + ' de ' + c.inscritos + ' firmaron' + (l.extras ? ' · ' + l.extras + ' fuera de lista' : '') : 'Falta la foto de la hoja firmada'}</div></div>
+    <div class="fila">${l.foto ? chip('Foto ✓', 'ok') + l.fotos.map((f, i) => ' <a href="' + f + '" target="_blank">Ver foto' + (l.fotos.length > 1 ? ' ' + (i + 1) : '') + '</a>').join('') : (ed ? '<button class="btn sec peq" data-subir>Subir foto</button>' : chip('Sin foto'))}</div></div>`).join('');
+  main.innerHTML = `${ed ? '' : '<div class="soloVer">Solo para ver. Lo editan los administrativos y los becas.</div>'}
+    <button class="link" id="volver">‹ ${S.u.beca ? 'Mis cursos' : 'Cursos'}</button>
+    <h1 style="margin-top:8px">${esc(c.materia)} · Grupo ${esc(c.grupo)} ${estadoChip(c.estado)}</h1>
+    <div class="sub">${esc(c.codigo)} ${esc(c.sigla)} · ${esc(c.docente)} · ${c.inscritos} estudiantes · Turno ${esc(c.turno)} · Aux. ${esc(c.auxiliar)}${c.apoyo ? ' · apoyo ' + esc(c.apoyo) : ''}</div>
+    <div class="grid2" style="margin-top:16px"><div class="card"><h2>Asistencia por lab</h2>${labsHtml}</div>
+    <div><div class="card"><h2>Documentos a mano</h2>
+      <div class="lab"><div><b>Cronograma de prácticas</b><div class="sub">PO-PRE-126-13</div></div><div class="fila">${c.cronograma ? chip('Listo ✓', 'ok') : chip('Pendiente', 'av')}<button class="btn sec peq" id="crono">${ed ? 'Abrir' : 'Ver'}</button></div></div>
+      <div class="lab"><div><b>Informe de prácticas</b><div class="sub">PO-PRE-126-14</div></div><div class="fila">${chip(c.informeListos + ' de ' + c.nlabs + ' labs', c.informeListos >= c.nlabs ? 'ok' : '')}<button class="btn sec peq" id="inf">${ed ? 'Abrir' : 'Ver'}</button></div></div></div>
+    <div class="card"><h2>Imprimir</h2>
+      <div class="fila"><button class="btn" id="ctrl">Hoja de control de asistencia (PDF)</button><button class="btn sec peq" id="ctrlx">En Excel</button></div>
+      <div class="fila" style="margin-top:10px"><button class="btn" id="pla" ${r.faltaPlanilla.length || !ed ? 'disabled' : ''}>Planilla para firmar (fin de módulo)</button>${c.planilla ? '<a href="' + c.planilla + '" target="_blank">Ver la última</a>' : ''}</div>
+      ${r.faltaPlanilla.length ? '<div class="aviso av">Todavía no se puede: falta ' + esc(r.faltaPlanilla.join(', ')) + '.</div>' : ''}</div></div></div>
+    <div class="card"><div class="fila" style="justify-content:space-between"><h2>Notas</h2><div class="fila">
+      ${c.notas ? '<a class="btn sec peq" href="' + c.notas + '" target="_blank">Abrir en Google Sheets</a>' : ''}<button class="btn sec peq" id="bajN">Descargar para Calc / Excel</button>${ed ? '<button class="btn sec peq" id="subN">Subir notas desde Calc</button>' : ''}</div></div>
+      <div class="sub">Al subir se revisa igual: si hay letras o notas fuera de 0 a 100, no se guarda y te dice dónde.</div>
+      <div id="notas"></div></div>`;
+  $('#volver').onclick = () => go('cursos');
+  $('#crono').onclick = () => go('crono', { clave: c.clave });
+  $('#inf').onclick = () => go('informe', { clave: c.clave });
+  $$('[data-subir]', main).forEach(b => b.onclick = () => go('subir', { tipo: 'foto' }));
+  api.txt = 'Armando el PDF (puede tardar un minuto)…';
+  $('#ctrl').onclick = async () => { api.txt = 'Armando el PDF para imprimir (puede tardar un minuto)…'; const f = await api('apiControlPdf', c.clave); if (!err(f)) bajar(f); };
+  api.txt = '';
+  $('#ctrlx').onclick = async () => { const f = await api('apiControlXlsx', c.clave); if (!err(f)) bajar(f); };
+  $('#pla').onclick = async () => { api.txt = 'Armando la planilla…'; const f = await api('apiPlanilla', c.clave); if (!err(f)) { bajar(f); go('curso', p); } };
+  $('#bajN').onclick = async () => { const f = await api('apiDescargarNotas', c.clave); if (!err(f)) bajar(f); };
+  if ($('#subN')) $('#subN').onclick = async () => {
+    const fs = await elegir('.xlsx,.ods,.xls', false); if (!fs.length) return;
+    const f = await leer(fs[0]); const x = await api('apiSubirNotas', c.clave, f.b64);
+    if (x.errores) return modal('<h2>No se guardó nada</h2><div class="aviso mal">' + x.errores.map(esc).join('<br>') + '</div><button class="btn" data-cerrar>Entendido</button>');
+    if (!err(x)) { toast('Notas guardadas.' + (x.faltan && x.faltan.length ? ' No encontré a: ' + x.faltan.join(', ') : '')); go('curso', p); }
+  };
+  if (nt && nt.error) $('#notas').innerHTML = '<div class="aviso mal">' + esc(nt.error) + '</div>';
+  else gridNotas($('#notas'), nt, ed, c);
+};
+function gridNotas(box, nt, ed, c) {
+  const L = nt.L, num = v => String(v == null ? '' : v).replace(',', '.');
+  const head = `<tr><th rowspan="2">N°</th><th rowspan="2" style="text-align:left">Nombre</th>${Array.from({ length: L }, (_, k) => '<th colspan="2">Lab ' + (k + 1) + '</th>').join('')}<th rowspan="2">Promedio</th><th rowspan="2">Habilitado</th><th rowspan="2">Nota final (<span id="pctT">${nt.pct || '?'}</span>%)</th></tr>
+    <tr>${Array.from({ length: L }, () => '<th>Examen</th><th>Informe</th>').join('')}</tr>`;
+  const sel = (v, i, k) => ed ? `<select data-i="${i}" data-k="${k}" data-t="ex"><option value=""></option><option value="APROBADO"${v === 'APROBADO' ? ' selected' : ''}>A</option><option value="REPROBADO"${v === 'REPROBADO' ? ' selected' : ''}>R</option></select>` : (v ? v.charAt(0) : '—');
+  const inp = (v, i, k) => ed ? `<input data-i="${i}" data-k="${k}" data-t="inf" inputmode="decimal" value="${esc(v)}">` : esc(v);
+  box.innerHTML = `<div class="fila" style="margin:10px 0"><label class="campo" style="margin:0"><span style="font-size:13px;font-weight:600">Nota final vale %</span>
+    <input id="pct" value="${esc(nt.pct)}" ${ed ? '' : 'disabled'} style="width:80px" inputmode="decimal"></label><span class="sub">Viene del encabezado de la planilla de la docente. Si lo cambias, se recalcula la nota final de todos.</span></div>
+    <div class="tabla notas"><table><thead>${head}</thead><tbody>${nt.filas.map((f, i) => `<tr><td>${f.n}</td><td class="nom">${esc(f.nombre)}</td>${f.labs.map((x, k) => '<td>' + sel(x[0], i, k) + '</td><td>' + inp(x[1], i, k) + '</td>').join('')}<td data-prom="${i}"></td><td data-hab="${i}"></td><td data-fin="${i}"></td></tr>`).join('')}</tbody></table></div>
+    <div class="sub">A = APROBADO, R = REPROBADO (en el archivo se guarda la palabra completa) · el informe solo acepta números de 0 a 100</div>
+    <div id="errs"></div>${ed ? '<button class="btn" id="guardarN" style="margin-top:10px">Guardar notas</button>' : ''}`;
+  const recalcular = () => {
+    const pct = num($('#pct').value), errores = [];
+    $('#pctT').textContent = pct || '?';
+    if (!/^\d+(\.\d+)?$/.test(pct) || +pct <= 0 || +pct > 100) errores.push('El % de la nota final debe ser un número de 1 a 100.');
+    nt.filas.forEach((f, i) => {
+      let s = 0, alguno = false;
+      for (let k = 0; k < L; k++) {
+        const el = $(`input[data-i="${i}"][data-k="${k}"]`, box), v = el ? num(el.value) : num(f.labs[k][1]);
+        const malo = v !== '' && (!/^\d+(\.\d+)?$/.test(v) || +v > 100);
+        if (el) el.classList.toggle('err', malo);
+        if (malo) errores.push(f.nombre + ', Lab ' + (k + 1) + ', informe dice ' + v + '. Las notas van de 0 a 100.');
+        if (v !== '' && !malo) { s += +v; alguno = true; }
+      }
+      const prom = s / L;
+      $(`[data-prom="${i}"]`, box).textContent = alguno ? prom.toFixed(1).replace('.', ',') : '—';
+      $(`[data-hab="${i}"]`, box).innerHTML = alguno ? (prom >= 51 ? chip('SÍ', 'ok') : chip('NO', 'mal')) : '—';
+      $(`[data-fin="${i}"]`, box).textContent = alguno && pct ? (prom * pct / 100).toFixed(1).replace('.', ',') : '—';
+    });
+    $('#errs', box).innerHTML = errores.length && ed ? '<div class="aviso mal">' + errores.length + ' error(es): ' + errores.slice(0, 6).map(esc).join(' · ') + (errores.length > 6 ? ' …' : '') + ' Corrígelo para poder guardar.</div>' : '';
+    if ($('#guardarN', box)) $('#guardarN', box).disabled = errores.length > 0;
+  };
+  $$('input[data-t="inf"]', box).forEach(el => el.oninput = () => { el.value = el.value.replace(/[^\d.,]/g, ''); recalcular(); });
+  $$('select', box).forEach(el => el.onchange = recalcular);
+  $('#pct').oninput = recalcular;
+  recalcular();
+  if ($('#guardarN', box)) $('#guardarN', box).onclick = async () => {
+    const filas = nt.filas.map((f, i) => Array.from({ length: L }, (_, k) => [$(`select[data-i="${i}"][data-k="${k}"]`, box).value, num($(`input[data-i="${i}"][data-k="${k}"]`, box).value)]));
+    const r = await api('apiGuardarNotas', c.clave, filas, num($('#pct').value));
+    if (r.errores) return $('#errs', box).innerHTML = '<div class="aviso mal">' + r.errores.map(esc).join('<br>') + '</div>';
+    if (!err(r)) { toast('Notas guardadas.'); go('curso', { clave: c.clave }); }
+  };
+}
+
+/* ============================== SUBIR LISTA O FOTO ============================== */
+PAG.subir = async (main, p) => {
+  main.innerHTML = `<button class="link" id="volver">‹ Cursos</button><h1 style="margin-top:8px">Subir lista o foto</h1>
+    <div class="sub">Con el nombre que sea: el sistema lee de qué curso es y lo guarda donde corresponde.</div>
+    <div class="grid2" style="margin-top:16px"><div class="card"><h2>Lista de estudiantes (PDF)</h2><div class="drop" id="dL">Arrastra aquí el PDF que mandó la ingeniera, o haz clic para elegirlo<br><span class="sub">Puedes subir varios a la vez</span></div></div>
+    <div class="card"><h2>Foto de la hoja de asistencia firmada</h2><div class="drop" id="dF">Arrastra aquí las fotos, o haz clic para elegirlas<br><span class="sub">Puedes subir varias a la vez</span></div></div></div><div id="res"></div>`;
+  $('#volver').onclick = () => go('cursos');
+  const subir = async files => {
+    for (const fl of files) {
+      let f; try { f = await leer(fl); } catch (e) { toast(e.message); continue; }
+      api.txt = 'Leyendo ' + fl.name + '…';
+      const r = await api('apiSubir', f.nombre, f.mime, f.b64);
+      const div = document.createElement('div'); div.className = 'card';
+      div.innerHTML = r.error ? `<h3>${esc(fl.name)}</h3><div class="aviso mal">${esc(r.error)}</div>`
+        : `<h3>${/^Curso|^Foto|^Lista/.test(r.resultado) ? 'Listo ✓' : esc(r.resultado)}</h3><div>Subiste: ${esc(r.original)}</div><div>Ahora se llama: <b>${esc(r.nuevoNombre)}</b></div>
+          <div class="sub">Guardado en: ${esc(r.carpeta)}</div><div class="sub">${esc(r.resultado)}</div>${r.curso ? '<button class="btn sec peq" data-c="' + esc(r.curso.clave) + '" style="margin-top:8px">Ver el curso</button>' : ''}`;
+      $('#res').prepend(div);
+      const b = $('[data-c]', div); if (b) b.onclick = () => go('curso', { clave: b.dataset.c });
+    }
+  };
+  zona($('#dL'), 'application/pdf', true, subir);
+  zona($('#dF'), 'image/*', true, subir);
+};
+
+/* ============================== INFORME DE PRÁCTICAS ============================== */
+PAG.informe = async (main, p) => {
+  const r = await api('apiInforme', p.clave); if (err(r)) return;
+  const c = r.curso, ed = r.puedeEditar; let sel = p.lab || (r.labs.find(l => l.estado !== 'Listo' && l.foto) || r.labs[0]).key;
+  const pintar = async () => {
+    const l = r.labs.find(x => x.key === sel);
+    main.innerHTML = `${ed ? '' : '<div class="soloVer">Solo para ver. Lo editan los administrativos y los becas.</div>'}
+      <button class="link" id="volver">‹ ${esc(c.materia)} · Grupo ${esc(c.grupo)}</button><h1 style="margin-top:8px">Informe de prácticas</h1>
+      <div class="sub">PO-PRE-126-14 · Lo que ya sabe el sistema viene lleno. Tú escribes la descripción y subes las fotos.</div>
+      <div class="card" style="margin-top:14px"><div class="fila" style="gap:24px"><span>Semestre: <b>${c.periodo.slice(-1)}-${c.periodo.slice(0, 4)}</b></span><span>Módulo: <b>${c.modulo}</b></span><span>Materia: <b>${esc(c.materia)}</b></span><span>Auxiliar responsable: <b>${esc(c.auxiliar)}</b></span></div></div>
+      <div class="grid2"><div class="card"><div class="fila" style="justify-content:space-between"><h2>Lab ${l.n}${l.nombre ? ' · ' + esc(l.nombre) : ''}</h2>${chip(l.estado, l.estado === 'Listo' ? 'ok' : 'av')}</div>
+        <div class="campo"><label>Modalidad</label><div class="fila">${['PRESENCIAL', 'VIRTUAL'].map(m => '<label><input type="radio" name="mo" value="' + m + '"' + (l.modalidad === m ? ' checked' : '') + (ed ? '' : ' disabled') + '> ' + m.charAt(0) + m.slice(1).toLowerCase() + '</label>').join(' ')}</div></div>
+        <div class="campo"><label>Docente encargado</label><input id="doc" value="${esc(l.docente)}" ${ed ? '' : 'disabled'}></div>
+        <div class="campo"><label>Fecha y hora</label><div>${l.fecha ? esc(l.fecha + (l.hora ? ' · ' + l.hora : '')) + (l.fechaDeFoto ? ' <span class="sub">(de la foto de asistencia)</span>' : ' <span class="sub">(del cronograma)</span>') : '<span class="sub">Se llena sola al subir la foto de asistencia (falta la del lab ' + l.n + ')</span>'}</div></div>
+        <div class="campo"><div class="fila" style="justify-content:space-between"><label>Descripción de la práctica</label>${ed ? '<button class="link" id="otros">Usar la de otro grupo con el mismo lab ›</button>' : ''}</div>
+          <textarea id="desc" ${ed ? '' : 'disabled'} placeholder="Qué se hizo en la práctica, con tus palabras">${esc(l.descripcion)}</textarea></div>
+        <label style="display:block;margin-bottom:10px"><input type="checkbox" id="epp" ${l.epp ? 'checked' : ''} ${ed ? '' : 'disabled'}> Agregar el párrafo de bioseguridad y EPP (el de siempre)</label>
+        <div class="campo"><label>Fotos de la práctica</label><div class="fila" id="fotos">${l.fotos.map(id => '<img class="mini" data-id="' + id + '" alt="foto">' + (ed ? '<button class="link" data-q="' + id + '">quitar</button>' : '')).join('')}${ed ? '<button class="btn sec peq" id="addF">Agregar foto</button>' : ''}</div></div>
+        ${ed ? '<button class="btn" id="guardar">Guardar lab ' + l.n + '</button>' : ''}</div>
+      <div><div class="card"><h2>Labs del informe</h2>${r.labs.map(x => '<div class="lab click" data-k="' + x.key + '" style="cursor:pointer;' + (x.key === sel ? 'border-color:var(--nar)' : '') + '"><span>' + x.n + ' · ' + esc(x.nombre || 'Laboratorio ' + x.n) + '</span>' + chip(x.estado === 'Listo' ? 'Listo ✓' : x.estado, x.estado === 'Listo' ? 'ok' : x.estado === 'Aún no se hace' ? '' : 'av') + '</div>').join('')}</div>
+        <div class="card"><h2>Entregar</h2><button class="btn" id="gen" ${ed ? '' : 'disabled'}>Generar informe en Word</button>
+        ${r.generado ? '<div class="sub" style="margin-top:8px">Último: ' + esc(r.generado.fecha) + ' · ' + r.generado.labs + ' labs · <a href="' + r.generado.url + '" target="_blank">abrir</a></div>' : ''}
+        <div class="sub" style="margin-top:8px">Se arma con el formato oficial y se guarda en REPORTES DE PRACTICAS › MOD ${c.modulo}. Lo puedes generar de nuevo cuando agregues labs.</div></div></div></div>`;
+    $('#volver').onclick = () => go('curso', { clave: c.clave });
+    $$('[data-k]', main).forEach(d => d.onclick = () => { sel = d.dataset.k; pintar(); });
+    const ids = l.fotos; if (ids.length) api('apiMiniaturas', ids).then(m => $$('img[data-id]', main).forEach(i => { if (m[i.dataset.id]) i.src = m[i.dataset.id]; }));
+    if (!ed) return;
+    const datos = () => ({ modalidad: ($('input[name="mo"]:checked', main) || {}).value || 'PRESENCIAL', docente: $('#doc').value, descripcion: $('#desc').value, epp: $('#epp').checked, fotos: l.fotos });
+    const guardar = async (silencio) => { Object.assign(l, datos()); const x = await api('apiGuardarInformeLab', c.clave, l.key, datos()); if (!err(x)) { if (!silencio) toast('Lab ' + l.n + ' guardado.'); const y = await api('apiInforme', c.clave); if (!err(y)) { Object.assign(r, y); pintar(); } } };
+    $('#guardar').onclick = () => guardar();
+    $$('[data-q]', main).forEach(b => b.onclick = () => { l.fotos = l.fotos.filter(x => x !== b.dataset.q); guardar(true); });
+    $('#addF').onclick = async () => {
+      const fs = await elegir('image/*', true);
+      for (const fl of fs) { const f = await leer(fl); const x = await api('apiFotoInforme', c.clave, f.nombre, f.mime, f.b64); if (!err(x)) l.fotos.push(x.id); }
+      if (fs.length) guardar(true);
+    };
+    $('#otros').onclick = async () => {
+      const o = await api('apiDescripcionesOtros', c.clave, l.key); if (err(o)) return;
+      if (!o.length) return toast('Todavía no hay descripciones de otros grupos para este lab.');
+      modal('<h2>Descripciones de otros grupos</h2>' + o.map((x, i) => '<div class="lab" style="display:block"><div class="sub">' + esc(x.curso) + '</div><div>' + esc(x.texto) + '</div><button class="btn sec peq" data-u="' + i + '" style="margin-top:6px">Usar esta</button></div>').join('') + '<button class="btn sec" data-cerrar>Cerrar</button>',
+        (m, cerrar) => $$('[data-u]', m).forEach(b => b.onclick = () => { $('#desc').value = o[+b.dataset.u].texto; cerrar(); }));
+    };
+    $('#gen').onclick = async () => { await guardar(true); api.txt = 'Armando el informe en Word…'; const x = await api('apiGenerarInforme', c.clave); if (!err(x)) { bajar(x.archivo); toast('Informe generado con ' + x.labs + ' labs y guardado en el Drive.'); } };
+  };
+  pintar();
+};
+
+/* ============================== CRONOGRAMA ============================== */
+PAG.crono = async (main, p) => {
+  const r = await api('apiCronograma', p.clave); if (err(r)) return;
+  const c = r.curso, ed = r.puedeEditar, fer = {}; r.feriados.forEach(f => fer[f.fecha] = f.nombre);
+  let labs = r.labs.map(x => ({ nombre: x.nombre, fecha: x.fecha || '' }));
+  const pintar = () => {
+    main.innerHTML = `${ed ? '' : '<div class="soloVer">Solo para ver. Lo editan los administrativos y los becas.</div>'}
+      <button class="link" id="volver">‹ ${esc(c.materia)} · Grupo ${esc(c.grupo)}</button><h1 style="margin-top:8px">Cronograma de prácticas</h1>
+      <div class="sub">PO-PRE-126-13 · Materia, turno, docente y labs ya vienen de la lista. Tú pones las fechas y tus datos de contacto.</div>
+      <div class="card" style="margin-top:14px"><div class="fila" style="gap:24px"><span>Asignatura: <b>${esc(c.materia)}</b></span><span>Turno: <b>${esc(c.turno)}</b></span><span>Docente: <b>${esc(c.docente)}</b></span><span>Auxiliar: <b>${esc(c.auxiliar)}</b></span></div></div>
+      <div class="grid2"><div class="card"><h2>Laboratorios presenciales</h2>
+        ${r.rango ? '<div class="sub">El módulo va del ' + r.rango.ini.split('-').reverse().join('/') + ' al ' + r.rango.fin.split('-').reverse().join('/') + '.</div>' : '<div class="aviso av">No está el calendario UTEPSA de este año: no se pueden revisar feriados ni fechas del módulo.</div>'}
+        <table><thead><tr><th>N°</th><th>Nombre del laboratorio</th><th>Fecha de examen y práctica</th>${c.quimica && ed ? '<th></th>' : ''}</tr></thead><tbody>
+        ${labs.map((l, i) => `<tr><td>${i + 1}</td><td>${c.quimica && ed ? '<select data-n="' + i + '"><option value="">Elige la práctica…</option>' + r.practicas.map(x => '<option' + (x === l.nombre ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' : '<input data-n="' + i + '" value="' + esc(l.nombre) + '" ' + (ed ? '' : 'disabled') + ' style="width:100%">'}</td>
+          <td><input type="date" data-f="${i}" value="${esc(l.fecha)}" ${r.rango ? 'min="' + r.rango.ini + '" max="' + r.rango.fin + '"' : ''} ${ed ? '' : 'disabled'}><div class="sub" data-w="${i}"></div></td>
+          ${c.quimica && ed ? '<td><button class="link" data-up="' + i + '">↑</button> <button class="link" data-del="' + i + '">quitar</button></td>' : ''}</tr>`).join('')}</tbody></table>
+        ${c.quimica && ed ? '<button class="btn sec peq" id="add" style="margin-top:8px">+ Agregar práctica</button><div class="sub">En Química eliges aquí qué prácticas vas a dar y en qué orden.</div>' : ''}
+        <div class="sub" style="margin-top:6px">Si pones una fecha en feriado o fuera del módulo (según el calendario UTEPSA), te avisa y no deja guardar.</div>
+        ${r.otros.length && ed ? '<div style="margin-top:10px"><b>Ahorra tiempo:</b> <select id="otro"><option value="">Copiar fechas de otro grupo de la misma docente…</option>' + r.otros.map((o, i) => '<option value="' + i + '">' + esc(o.curso) + '</option>').join('') + '</select></div>' : ''}</div>
+      <div><div class="card"><h2>Horarios y presentación de informes</h2>
+        <div class="campo"><label>Prácticas: hora *</label><input id="hp" value="${esc(r.horaPracticas)}" placeholder="19:30 – 21:30" ${ed ? '' : 'disabled'}></div>
+        <div class="campo"><label>Preguntas al auxiliar</label><input id="hq" value="${esc(r.horaPreguntas)}" ${ed ? '' : 'disabled'}></div>
+        <div class="campo"><label>Código de Classroom</label><input id="cc" value="${esc(r.classroomCod)}" ${ed ? '' : 'disabled'}></div>
+        <div class="campo"><label>Enlace de Classroom</label><input id="cl" value="${esc(r.classroomLink)}" ${ed ? '' : 'disabled'}></div>
+        <div class="sub">Tus horarios se recuerdan para tus otros cursos. La nota de salud y trabajo y la página de EPP van igual que siempre.</div></div>
+      <div class="card"><h2>Entregar</h2><div id="falta"></div><div class="fila">${ed ? '<button class="btn sec" id="guardar">Guardar</button><button class="btn" id="gen">Generar cronograma (Word y PDF)</button>' : ''}</div>
+        ${r.generado ? '<div class="sub" style="margin-top:8px">Último: ' + esc(r.generado.fecha) + ' · <a href="' + r.generado.url + '" target="_blank">PDF</a> · <a href="' + r.generado.docx + '" target="_blank">Word</a></div>' : ''}
+        <div class="sub" style="margin-top:8px">Se guarda en CRONOGRAMA DE PRACTICAS › MOD ${c.modulo}. El PDF es el que mandas al grupo.</div></div></div></div>`;
+    $('#volver').onclick = () => go('curso', { clave: c.clave });
+    revisar();
+    if (!ed) return;
+    $$('[data-n]', main).forEach(el => el.onchange = el.oninput = () => { labs[+el.dataset.n].nombre = el.value; revisar(); });
+    $$('[data-f]', main).forEach(el => el.onchange = () => { labs[+el.dataset.f].fecha = el.value; revisar(); });
+    $$('[data-del]', main).forEach(b => b.onclick = () => { leerCampos(); labs.splice(+b.dataset.del, 1); pintar(); });
+    $$('[data-up]', main).forEach(b => b.onclick = () => { const i = +b.dataset.up; if (i) { leerCampos(); [labs[i - 1], labs[i]] = [labs[i], labs[i - 1]]; pintar(); } });
+    if ($('#add')) $('#add').onclick = () => { leerCampos(); labs.push({ nombre: '', fecha: '' }); pintar(); };
+    if ($('#otro')) $('#otro').onchange = e => { const o = r.otros[+e.target.value]; if (!o) return; leerCampos(); labs.forEach((l, i) => { if (o.labs[i]) l.fecha = o.labs[i].fecha; }); pintar(); };
+    ['hp', 'hq', 'cc', 'cl'].forEach(k => $('#' + k).oninput = revisar);
+    $('#guardar').onclick = () => enviar(false);
+    $('#gen').onclick = () => enviar(true);
+  };
+  const leerCampos = () => { if (!$('#hp')) return; r.horaPracticas = $('#hp').value; r.horaPreguntas = $('#hq').value; r.classroomCod = $('#cc').value; r.classroomLink = $('#cl').value; };
+  const revisar = () => {
+    const falta = [];
+    labs.forEach((l, i) => {
+      const w = $(`[data-w="${i}"]`, main); let msg = '';
+      if (l.fecha && fer[l.fecha]) msg = 'Feriado: ' + fer[l.fecha];
+      else if (l.fecha && r.rango && (l.fecha < r.rango.ini || l.fecha > r.rango.fin)) msg = 'Fuera del módulo';
+      if (w) { w.textContent = msg; w.style.color = msg ? 'var(--mal)' : ''; }
+      if (!l.nombre) falta.push('el nombre del lab ' + (i + 1)); if (!l.fecha) falta.push('la fecha del lab ' + (i + 1)); if (msg) falta.push('corregir la fecha del lab ' + (i + 1));
+    });
+    if ($('#hp') && !$('#hp').value.trim()) falta.push('la hora de prácticas');
+    if ($('#falta')) $('#falta').innerHTML = falta.length ? '<div class="aviso av">Falta: ' + esc(falta.join(', ')) + '.</div>' : '<div class="aviso ok">Todo listo para generar.</div>';
+    if ($('#gen')) $('#gen').disabled = falta.length > 0;
+  };
+  const enviar = async generar => {
+    leerCampos();
+    const d = { labs, horaPracticas: r.horaPracticas, horaPreguntas: r.horaPreguntas, classroomCod: r.classroomCod, classroomLink: r.classroomLink };
+    if (generar) api.txt = 'Armando el cronograma…';
+    const x = await api('apiGuardarCronograma', c.clave, d, generar);
+    if (err(x)) return;
+    if (generar) { bajar(x.pdf); toast('Cronograma generado (Word y PDF guardados en el Drive).'); go('crono', p); } else toast('Guardado.');
+  };
+  pintar();
+};
+
+/* ============================== CUENTAS ============================== */
+PAG.cuentas = async (main) => {
+  const r = await api('apiCuentas'); if (err(r)) return;
+  const adm = S.u.admin, a = r.actual;
+  const calCard = (cal, titulo) => {
+    const d = cal.datos, ok = d.modulos.length > 0;
+    return `<div class="card"><div class="fila" style="justify-content:space-between"><h3>${titulo} ${cal.anio}</h3>${ok ? chip('Subido ✓', 'ok') : chip('Falta', 'av')}</div>
+      ${ok ? [1, 2].map(s => '<div class="sub"><b>Semestre ' + s + ':</b> ' + d.modulos.filter(m => m.sem === s).map(m => 'Mod ' + m.mod + ' · ' + m.fecha.split('-').reverse().join('/')).join(' · ') + '</div>').join('') + '<div class="sub">' + d.feriados.length + ' feriados</div>' : '<div class="sub">Sin calendario no se puede abrir el semestre.</div>'}
+      <div class="fila" style="margin-top:8px"><button class="btn sec peq" data-cal="${cal.anio}" data-subir>Subir calendario ${cal.anio} (foto o PDF)</button><button class="btn sec peq" data-cal="${cal.anio}">${ok ? 'Ver / corregir' : 'Llenar a mano'}</button></div></div>`;
+  };
+  main.innerHTML = `<h1>Cuentas y becas</h1><div class="sub">Lo ven los administrativos y la ingeniera.</div>
+    <div class="grid2" style="margin-top:14px"><div class="card"><h2>Periodo activo</h2><div style="font-size:18px;font-weight:600">${semTxt(a.periodo)} · Módulo ${a.modulo}</div>
+      <div class="sub">${r.manual ? 'Puesto a mano.' : 'Cambia solo, según el calendario.'} Cuentas del semestre ${esc(r.periodo)}.</div>
+      ${adm ? '<div class="fila" style="margin-top:10px"><button class="btn sec peq" id="man">Cambiar a mano</button><button class="btn sec peq" id="abrir">Abrir semestre nuevo</button><button class="btn sec peq" id="cerrar">Cerrar semestre</button></div><div class="sub" style="margin-top:6px">Al cerrar el semestre se desactivan las cuentas de beca y de ayudantes SOS. Las de administrativo y la de la ingeniera siguen.</div>' : ''}</div>
+      <div>${calCard(r.calendario, 'Calendario UTEPSA')}${calCard(r.calendarioSig, 'Calendario UTEPSA')}<div class="sub">La IA lee los inicios de módulo y los feriados, y ustedes los revisan y confirman antes de usarlos. El fin de cada módulo es el día antes del siguiente inicio.</div></div></div>
+    <div class="card tabla"><div class="fila" style="justify-content:space-between"><h2>Cuentas</h2><button class="btn" id="nueva">Nueva cuenta</button></div>
+      <table><thead><tr><th>Nombre</th><th>Tipo</th><th>Ayuda en SOS</th><th>Correo</th><th>Cursos</th><th>Estado</th><th></th></tr></thead><tbody>
+      ${r.cuentas.map((x, i) => `<tr><td><b>${esc(x.nombre)}</b><div class="sub">${esc(x.completo)}</div></td><td>${esc(x.tipo)}</td><td>${x.ayudaSos ? 'Sí' : '—'}</td><td>${esc(x.correo)}</td><td>${x.cursos}</td>
+        <td>${x.activo ? chip('Activa', 'ok') : chip('Inactiva')} ${x.clave ? '' : chip('sin clave', 'av')}</td>
+        <td><button class="link" data-ed="${i}">Editar</button> · <button class="link" data-cl="${esc(x.nombre)}">${x.clave ? 'Reenviar clave' : 'Enviar clave'}</button> · <button class="link" data-act="${i}">${x.activo ? 'Desactivar' : 'Activar'}</button></td></tr>`).join('')}
+      ${r.anteriores.map(x => `<tr style="opacity:.7"><td><b>${esc(x.nombre)}</b><div class="sub">${esc(x.completo)}</div></td><td>${esc(x.tipo)}</td><td>${x.ayudaSos ? 'Sí' : '—'}</td><td>${esc(x.correo)}</td><td>0</td><td>${chip('Inactiva (' + esc(r.anterior) + ')')}</td><td><button class="link" data-ant="${esc(x.nombre)}">Activar</button></td></tr>`).join('')}</tbody></table>
+      <div class="sub">"Ayuda en SOS" le suma a la misma cuenta la parte de ayudante (subir informes del SOS), sin crear otra cuenta. El nombre corto debe ser el que sale en la programación.</div></div>
+    ${adm ? '<div class="card" id="asig"></div>' : ''}`;
+  const editar = x => {
+    x = x || { nombre: '', completo: '', correo: '', tipo: 'BECARIO', ayudaSos: false, activo: true, nuevo: true };
+    modal(`<h2>${x.nuevo ? 'Nueva cuenta' : 'Editar cuenta'}</h2>
+      <div class="campo"><label>Nombre corto (como sale en la programación)</label><input id="n" value="${esc(x.nombre)}" placeholder="Ej.: David"></div>
+      <div class="campo"><label>Nombre completo</label><input id="nc" value="${esc(x.completo)}" placeholder="Ej.: David Lapaca"></div>
+      <div class="campo"><label>Correo</label><input id="co" value="${esc(x.correo)}" type="email"></div>
+      <div class="campo"><label>Tipo</label><select id="ti">${r.tipos.map(t => '<option' + (t === x.tipo ? ' selected' : '') + '>' + t + '</option>').join('')}</select></div>
+      <label><input type="checkbox" id="as" ${x.ayudaSos ? 'checked' : ''}> Ayuda en SOS</label><br><label><input type="checkbox" id="ac" ${x.activo ? 'checked' : ''}> Activa</label><br>
+      ${x.nuevo ? '<label><input type="checkbox" id="en" checked> Enviarle la clave al correo ahora</label>' : ''}
+      <div class="fila" style="margin-top:14px"><button class="btn" id="ok">Guardar</button><button class="btn sec" data-cerrar>Cancelar</button></div>`,
+      (m, cerrar) => $('#ok', m).onclick = async () => {
+        const d = { original: x.nuevo ? '' : x.nombre, nombre: $('#n', m).value, completo: $('#nc', m).value, correo: $('#co', m).value, tipo: $('#ti', m).value, ayudaSos: $('#as', m).checked, activo: $('#ac', m).checked, enviarClave: x.nuevo && $('#en', m).checked };
+        const y = await api('apiGuardarCuenta', d); if (!err(y)) { cerrar(); toast('Guardado. ' + (y.aviso || '')); go('cuentas'); }
+      });
+  };
+  $('#nueva').onclick = () => editar();
+  $$('[data-ed]', main).forEach(b => b.onclick = () => editar(r.cuentas[+b.dataset.ed]));
+  $$('[data-act]', main).forEach(b => b.onclick = async () => { const x = Object.assign({}, r.cuentas[+b.dataset.act]); x.original = x.nombre; x.activo = !x.activo; const y = await api('apiGuardarCuenta', x); if (!err(y)) go('cuentas'); });
+  $$('[data-cl]', main).forEach(b => b.onclick = async () => { const y = await api('apiEnviarClaveA', b.dataset.cl); if (!err(y)) toast(y.aviso); });
+  $$('[data-ant]', main).forEach(b => b.onclick = async () => { const y = await api('apiActivarAnterior', b.dataset.ant); if (!err(y)) go('cuentas'); });
+  $$('[data-cal]', main).forEach(b => b.onclick = async () => {
+    const anio = +b.dataset.cal, base = (anio === r.calendario.anio ? r.calendario : r.calendarioSig).datos;
+    if (b.hasAttribute('data-subir')) {
+      const fs = await elegir('image/*,application/pdf', false); if (!fs.length) return;
+      const f = await leer(fs[0]); api.txt = 'Leyendo el calendario…';
+      const y = await api('apiLeerCalendario', f.nombre, f.mime, f.b64);
+      if (y.error) { toast(y.error, 7000); return editorCal(anio, base); }
+      return editorCal(anio, y.datos);
+    }
+    editorCal(anio, base);
+  });
+  if (adm) {
+    $('#man').onclick = () => modal(`<h2>Periodo activo a mano</h2><div class="campo"><label>Periodo</label><input id="pp" value="${esc(a.periodo)}" placeholder="2027-1"></div><div class="campo"><label>Módulo</label><select id="pm">${MODS.map(m => '<option' + (m === a.modulo ? ' selected' : '') + '>' + m + '</option>').join('')}</select></div>
+      <div class="fila"><button class="btn" id="ok">Guardar</button><button class="btn sec" id="auto">Volver a automático</button><button class="btn sec" data-cerrar>Cancelar</button></div>`,
+      (m, cerrar) => { $('#ok', m).onclick = async () => { const y = await api('apiPeriodoManual', $('#pp', m).value.trim(), $('#pm', m).value); if (!err(y)) { cerrar(); S.actual = y.actual; go('cuentas'); } };
+        $('#auto', m).onclick = async () => { const y = await api('apiPeriodoManual', '', ''); if (!err(y)) { cerrar(); S.actual = y.actual; go('cuentas'); } }; });
+    $('#cerrar').onclick = async () => { if (await confirmar('Se desactivan todas las cuentas de beca y de ayudantes SOS del semestre ' + r.periodo + '.')) { const y = await api('apiCerrarSemestre'); if (!err(y)) { toast(y.aviso); go('cuentas'); } } };
+    $('#abrir').onclick = () => modal('<h2>Abrir semestre nuevo</h2><div class="campo"><label>Periodo</label><input id="pp" placeholder="2027-1"></div><div class="sub">Crea las carpetas del año y del semestre y copia las cuentas de administrativos e ingeniera. Antes tiene que estar el calendario de ese año.</div><div class="fila" style="margin-top:10px"><button class="btn" id="ok">Abrir</button><button class="btn sec" data-cerrar>Cancelar</button></div>',
+      (m, cerrar) => $('#ok', m).onclick = async () => { api.txt = 'Creando carpetas…'; const y = await api('apiAbrirSemestre', $('#pp', m).value.trim()); if (!err(y)) { cerrar(); toast(y.aviso, 7000); iniciar(); } });
+    asignar($('#asig'));
+  }
+};
+function editorCal(anio, d) {
+  const mods = []; [1, 2].forEach(s => MODS.forEach(m => { const x = (d.modulos || []).find(y => +y.sem === s && +y.mod === m); mods.push({ sem: s, mod: m, fecha: x ? x.fecha : '' }); }));
+  let fer = (d.feriados || []).slice();
+  const pintar = m => {
+    $('#cuerpo', m).innerHTML = `<div class="grid2">${[1, 2].map(s => '<div><h3>Semestre ' + s + '</h3>' + mods.filter(x => x.sem === s).map(x => '<div class="fila" style="margin:4px 0"><span style="width:60px">Mod ' + x.mod + '</span><input type="date" data-s="' + s + '" data-m="' + x.mod + '" value="' + esc(x.fecha) + '"></div>').join('') + '</div>').join('')}</div>
+      <h3 style="margin-top:12px">Feriados</h3>${fer.map((f, i) => '<div class="fila" style="margin:4px 0"><input type="date" data-fe="' + i + '" value="' + esc(f.fecha) + '"><input data-fn="' + i + '" value="' + esc(f.nombre) + '" placeholder="Nombre"><button class="link" data-fx="' + i + '">quitar</button></div>').join('')}
+      <button class="btn sec peq" id="addF">+ Feriado</button>`;
+    $$('[data-s]', m).forEach(el => el.onchange = () => mods.find(x => x.sem === +el.dataset.s && x.mod === +el.dataset.m).fecha = el.value);
+    $$('[data-fe]', m).forEach(el => el.onchange = () => fer[+el.dataset.fe].fecha = el.value);
+    $$('[data-fn]', m).forEach(el => el.oninput = () => fer[+el.dataset.fn].nombre = el.value);
+    $$('[data-fx]', m).forEach(b => b.onclick = () => { fer.splice(+b.dataset.fx, 1); pintar(m); });
+    $('#addF', m).onclick = () => { fer.push({ fecha: '', nombre: '' }); pintar(m); };
+  };
+  modal(`<h2>Calendario UTEPSA ${anio}</h2><div class="sub">Revisa que todo esté bien antes de confirmar: con esto se revisan las fechas de los cronogramas y de los informes.</div><div id="cuerpo"></div>
+    <div class="fila" style="margin-top:14px"><button class="btn" id="ok">Confirmar calendario</button><button class="btn sec" data-cerrar>Cancelar</button></div>`,
+    (m, cerrar) => { pintar(m); $('#ok', m).onclick = async () => { const y = await api('apiGuardarCalendario', anio, { modulos: mods.filter(x => x.fecha), feriados: fer.filter(f => f.fecha) }); if (!err(y)) { cerrar(); toast('Calendario ' + anio + ' guardado.'); go('cuentas'); } }; });
+}
+async function asignar(box) {
+  const r = await api('apiAsignar', S.per, S.mod === '' ? S.actual.modulo : S.mod); if (err(r)) return;
+  const op = (v, nadie) => (nadie ? '<option value="">— Nadie —</option>' : '<option value="">Elegir…</option>') + r.auxiliares.map(a => '<option' + (a.toUpperCase() === String(v || '').toUpperCase() ? ' selected' : '') + '>' + esc(a) + '</option>').join('') +
+    (v && !r.auxiliares.some(a => a.toUpperCase() === String(v).toUpperCase()) && !/SIN AUXILIAR/i.test(v) ? '<option selected>' + esc(v) + '</option>' : '');
+  box.innerHTML = `<div class="fila" style="justify-content:space-between"><h2>Asignar cursos</h2><button class="link" id="irP">Subir o ver la programación ›</button></div>
+    <div class="sub">${semTxt(S.per)} · Módulo ${S.mod === '' ? S.actual.modulo : S.mod}. El curso es del responsable (los documentos salen a su nombre); el apoyo lo ve y ayuda a llenarlo.</div>
+    ${r.cursos.length ? `<div class="tabla"><table><thead><tr><th>Curso</th><th>Responsable</th><th>Apoyo (aprendiendo)</th><th>Turno</th><th></th></tr></thead><tbody>
+    ${r.cursos.map((c, i) => `<tr><td><b>${esc(c.materia)} · Grupo ${esc(c.grupo)}</b>${c.sinAux ? '<div class="aviso av" style="margin:4px 0;padding:4px 8px">Llegó la lista y no tiene auxiliar</div>' : ''}${c.enProgramacion.indexOf('/') > 0 ? '<div class="sub">En la programación venía "' + esc(c.enProgramacion) + '"</div>' : ''}</td>
+      <td><select data-r="${i}">${op(c.sinAux ? '' : c.auxiliar)}</select></td><td><select data-a="${i}">${op(c.apoyo, true)}</select></td><td>${esc(c.turno)}</td><td><button class="btn sec peq" data-g="${i}">Guardar</button></td></tr>`).join('')}</tbody></table></div>`
+      : '<div class="vacio">Todavía no hay cursos en este módulo.</div>'}`;
+  $('#irP', box).onclick = () => go('prog');
+  $$('[data-g]', box).forEach(b => b.onclick = async () => { const i = +b.dataset.g; const y = await api('apiGuardarAsignacion', r.cursos[i].clave, $(`[data-r="${i}"]`, box).value, $(`[data-a="${i}"]`, box).value); if (!err(y)) { toast('Asignación guardada.'); asignar(box); } });
+}
+
+/* ============================== PROGRAMACIÓN ============================== */
+PAG.prog = async (main, p) => {
+  const mod = S.mod === '' ? S.actual.modulo : S.mod;
+  const r = await api('apiProgramacion', S.per, mod); if (err(r)) return;
+  const filtro = p.filtro || 'todo', cambios = {};
+  const cuenta = { todo: r.filas.length, lab: r.filas.filter(f => f.esLab).length, sos: r.filas.filter(f => f.sos).length, bi: r.filas.filter(f => f.bimodular).length, anul: r.filas.filter(f => f.estado === 'ANULADO').length };
+  const ver = r.filas.filter(f => filtro === 'lab' ? f.esLab : filtro === 'sos' ? f.sos : filtro === 'bi' ? f.bimodular : filtro === 'anul' ? f.estado === 'ANULADO' : true);
+  const turnos = []; ver.forEach(f => { if (turnos.indexOf(f.turno) < 0) turnos.push(f.turno); });
+  const opts = (lista, v, vacio) => '<option value="">' + vacio + '</option>' + lista.map(a => '<option' + (a.toUpperCase() === String(v || '').toUpperCase() ? ' selected' : '') + '>' + esc(a) + '</option>').join('') + (v && !lista.some(a => a.toUpperCase() === String(v).toUpperCase()) ? '<option selected>' + esc(v) + '</option>' : '');
+  main.innerHTML = `<h1>Programación del módulo</h1><div class="sub">Todo lo que se necesita para repartir las materias: la programación y las listas de estudiantes de cada curso.</div>
+    <div class="card" style="margin-top:14px"><h2>1. Programación (horario con auxiliares)</h2><div class="sub">La foto o el Excel de ciencias básicas: materias, grupos, docentes, turnos, bimodulares, auxiliar de lab y ayudante SOS.</div>
+      <div class="drop" id="dP" style="margin-top:10px">Subir foto o Excel de la programación<br><span class="sub">Si es foto, la IA la lee y ustedes confirman antes de usarla.</span></div><div id="prev"></div></div>
+    <div class="card"><div class="fila" style="justify-content:space-between"><h2>${semTxt(r.periodo)} · Módulo ${r.modulo}</h2><span class="sub">${r.filas.length} grupos</span></div>
+      <div class="fila" style="margin:8px 0">${[['todo', 'Todo'], ['lab', 'Laboratorio'], ['sos', 'SOS'], ['bi', 'Bimodulares'], ['anul', 'Anulados']].map(x => '<button class="btn ' + (filtro === x[0] ? '' : 'sec') + ' peq" data-fi="' + x[0] + '">' + x[1] + ' (' + cuenta[x[0]] + ')</button>').join('')}</div>
+      ${r.avisos.length ? '<div class="aviso av"><b>' + r.avisos.length + ' cosa(s) para revisar:</b><br>' + r.avisos.map(esc).join('<br>') + '</div>' : ''}
+      ${r.filas.length ? `<div class="tabla"><table><thead><tr><th>Sigla</th><th>Materia</th><th>Grupo</th><th>Docente</th><th>Bimodular</th><th>Auxiliar lab</th><th>SOS académico</th><th></th></tr></thead><tbody>
+      ${turnos.map(t => '<tr><td colspan="8" style="background:var(--suave);font-weight:700">' + esc(t) + '</td></tr>' + ver.filter(f => f.turno === t).map(f => { const an = f.estado === 'ANULADO'; return `<tr data-fila="${f.fila}" style="${an ? 'opacity:.6' : ''}">
+        <td>${esc(f.sigla)}</td><td>${esc(f.materia)}${f.esLab ? ' ' + chip('Lab', 'nar') : ''}${f.cambios ? '<div class="sub" title="' + esc(f.cambios) + '">cambios: ' + esc(f.cambios.split('\n').slice(-1)[0]) + '</div>' : ''}</td><td>${esc(f.grupo)}</td><td>${an ? chip('Anulado', 'mal') : esc(f.docente)}</td>
+        <td>${f.bimodular ? chip(f.bimodular === 'INICIO' ? 'Bimodular · empieza aquí' : 'Bimodular · sigue', 'av') : '—'}</td>
+        <td>${f.esLab && !an ? '<select data-k="auxiliar">' + opts(r.auxiliares, f.auxiliar, 'Sin asignar') + '</select><div style="margin-top:4px">' + (f.apoyo ? '' : '<button class="link" data-ap>+ apoyo</button>') + '<select data-k="apoyo" style="' + (f.apoyo ? '' : 'display:none') + '">' + opts(r.auxiliares, f.apoyo, '— Sin apoyo —') + '</select></div>' : (f.esLab ? esc(f.auxiliar || '—') : '—')}</td>
+        <td>${an ? esc(f.sos || '—') : '<select data-k="sos">' + opts(r.ayudantes, f.sos, 'Sin SOS') + '</select>'}</td>
+        <td><button class="btn sec peq" data-an="${an ? 'ACTIVO' : 'ANULADO'}">${an ? 'Reactivar' : 'Anular'}</button></td></tr>`; }).join('')).join('')}</tbody></table></div>
+      <div class="fila" style="margin-top:12px"><button class="btn" id="guardar">Guardar cambios de la programación</button><span class="sub" id="nCambios"></span></div>
+      <div class="sub">Los cambios quedan en el histórico. Si un grupo anulado ya tenía archivos, se pide confirmar y no se borra nada.</div>`
+      : '<div class="vacio">Todavía no hay programación para este módulo. Súbela arriba.</div>'}</div>
+    <div class="card"><h2>2. Listas de estudiantes</h2><div class="sub">Los PDF de Admisiones de cada curso (de laboratorio y de las materias con SOS). Puedes subir varios a la vez.</div>
+      <div class="drop" id="dL" style="margin-top:10px">Arrastra aquí los PDF o haz clic para elegirlos</div><div id="resL"></div></div>`;
+  $$('[data-fi]', main).forEach(b => b.onclick = () => go('prog', { filtro: b.dataset.fi }));
+  const marcar = (tr, k, v) => { const f = +tr.dataset.fila; cambios[f] = cambios[f] || { fila: f }; cambios[f][k] = v; tr.style.background = '#FFF4D6'; $('#nCambios').textContent = Object.keys(cambios).length + ' grupo(s) con cambios sin guardar'; };
+  $$('tr[data-fila]', main).forEach(tr => {
+    $$('select', tr).forEach(s => s.onchange = () => marcar(tr, s.dataset.k, s.value));
+    const ap = $('[data-ap]', tr); if (ap) ap.onclick = () => { ap.remove(); $('select[data-k="apoyo"]', tr).style.display = ''; };
+    $('[data-an]', tr).onclick = e => { marcar(tr, 'estado', e.target.dataset.an); e.target.textContent = e.target.dataset.an === 'ANULADO' ? 'Se anulará' : 'Se reactivará'; };
+  });
+  const guardarCambios = async conf => {
+    const y = await api('apiGuardarProgramacion', r.periodo, r.modulo, Object.values(cambios), conf);
+    if (err(y)) return;
+    if (y.confirmar) { if (await confirmar('Estos grupos ya tienen curso y archivos: ' + y.confirmar.join(', ') + '. Se anulan pero no se borra nada.')) return guardarCambios(true); return; }
+    toast('Programación guardada (' + y.hechos + ' cambios).'); go('prog', p);
+  };
+  if ($('#guardar')) $('#guardar').onclick = () => { if (!Object.keys(cambios).length) return toast('No hay cambios.'); guardarCambios(false); };
+  zona($('#dP'), 'image/*,application/pdf,.xlsx,.xls,.csv', false, async fs => {
+    const f = await leer(fs[0]); api.txt = 'Leyendo la programación…';
+    const y = await api('apiLeerProgramacion', f.nombre, f.mime, f.b64); if (err(y)) return;
+    const d = y.datos, lab = d.filas.filter(x => x.esLab && x.estado !== 'ANULADO').length, sos = d.filas.filter(x => x.sos && x.estado !== 'ANULADO').length, an = d.filas.filter(x => x.estado === 'ANULADO').length;
+    $('#prev').innerHTML = `<div class="aviso ok" style="margin-top:12px">Leída ✓ ${esc(f.nombre)} · <b>SEMESTRE ${esc(d.periodo)} MÓDULO ${d.modulo}</b> · ${d.filas.length} grupos · ${lab} de laboratorio · ${sos} con SOS · ${an} anulados</div>
+      ${y.avisos.length ? '<div class="aviso av">' + y.avisos.map(esc).join('<br>') + '</div>' : ''}
+      <div class="tabla" style="max-height:320px;overflow:auto"><table><thead><tr><th>Turno</th><th>Sigla</th><th>Materia</th><th>Grupo</th><th>Docente</th><th>Bi</th><th>Auxiliar</th><th>SOS</th></tr></thead><tbody>
+      ${d.filas.map(x => '<tr><td class="sub">' + esc(x.turno) + '</td><td>' + esc(x.sigla) + '</td><td>' + esc(x.materia) + '</td><td>' + esc(x.grupo) + '</td><td>' + (x.estado === 'ANULADO' ? chip('Anulado', 'mal') : esc(x.docente)) + '</td><td>' + esc(x.bimodular) + '</td><td>' + esc([x.auxiliar, x.apoyo].filter(Boolean).join(' / ')) + '</td><td>' + esc(x.sos) + '</td></tr>').join('')}</tbody></table></div>
+      <div class="sub">Si falta el auxiliar o el ayudante de un grupo, queda "sin asignar" y lo completan ustedes. Si suben otra vez, el sistema avisa qué cambió.</div>
+      <div class="fila" style="margin-top:10px"><button class="btn" id="confP">Confirmar y guardar</button><button class="btn sec" id="cancP">Cancelar</button></div>`;
+    $('#cancP').onclick = () => $('#prev').innerHTML = '';
+    $('#confP').onclick = async () => {
+      const z = await api('apiConfirmarProgramacion', d); if (err(z)) return;
+      toast('Programación guardada: ' + z.resumen.nuevos + ' nuevos, ' + z.resumen.cambiados.length + ' con cambios.', 6000);
+      S.per = d.periodo; S.mod = d.modulo; if (S.periodos.indexOf(d.periodo) < 0) S.periodos.unshift(d.periodo); go('prog');
+    };
+  });
+  zona($('#dL'), 'application/pdf', true, async fs => {
+    for (const fl of fs) {
+      const f = await leer(fl); api.txt = 'Leyendo ' + fl.name + '…';
+      const y = await api('apiSubir', f.nombre, f.mime, f.b64);
+      $('#resL').insertAdjacentHTML('afterbegin', '<div class="lab"><span>' + esc(fl.name) + '</span>' + (y.error ? chip(y.error, 'mal') : chip(y.resultado, 'ok')) + '</div>');
+    }
+  });
+};
+
+/* ============================== PANEL ============================== */
+PAG.panel = async (main, p) => {
+  const r = await api('apiPanel', S.per, S.mod, S.panelLab); if (err(r)) return;
+  const solo = p.solo, cs = solo ? r.cursos.filter(c => c.estado === 'En revisión') : r.cursos, d = r.drive;
+  const drv = (t, u) => u ? '<a class="btn sec peq" href="' + u + '" target="_blank">' + t + '</a>' : '';
+  const mTxt = S.mod === '' ? 'todos los módulos' : 'MOD ' + S.mod;
+  main.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>Cómo va el laboratorio</h1><div class="sub">Lo ven igual la ingeniera y los administrativos. Se actualiza solo cuando los auxiliares suben listas, fotos y notas.</div></div>
+    <div class="fila">${[['', 'Física y Química'], ['FISICA', 'Física'], ['QUIMICA', 'Química']].map(x => '<button class="btn ' + (S.panelLab === x[0] ? '' : 'sec') + ' peq" data-lab="' + x[0] + '">' + x[1] + '</button>').join('')}</div></div>
+    <div class="grid3" style="margin:14px 0"><div class="kpi"><b>${r.cursos.length}</b><span>Cursos (${mTxt})</span></div><div class="kpi"><b>${r.cuenta['Finalizado']}</b><span>Finalizados · todo entregado y firmado</span></div>
+      <div class="kpi"><b>${r.cuenta['En revisión']}</b><span>En revisión · labs hechos, faltan documentos</span></div><div class="kpi"><b>${r.cuenta['En curso']}</b><span>En curso · todavía hay labs por hacer</span></div></div>
+    <div class="card"><h2>Ir directo al Drive</h2><div class="fila">${drv(S.per.slice(0, 4), d.anio)}${drv(semTxt(S.per), d.semestre)}${drv('Listas · ' + mTxt, d.listas)}${drv('Control de asistencia · ' + mTxt, d.control)}${drv('Notas · ' + mTxt, d.notas)}${drv('Reportes de prácticas', d.reportes)}${drv('Cronogramas', d.cronogramas)}${drv('Estadísticas', d.estadisticas)}${drv('SOS Académico', d.sos)}${drv('Guías y exámenes', d.guias)}</div>
+      <div class="sub">Los atajos siguen el semestre y módulo elegidos en la barra de arriba.</div></div>
+    <div class="card tabla"><div class="fila" style="justify-content:space-between"><h2>Estado de cada curso</h2><label><input type="checkbox" id="solo" ${solo ? 'checked' : ''}> Solo los que están en revisión</label></div>
+      ${cs.length ? `<table><thead><tr><th>Curso</th><th>Documentos</th><th>Estado</th><th></th></tr></thead><tbody>${cs.map(c => `<tr><td><b>${esc(c.materia)} · ${esc(c.grupo)}</b><div class="sub">${esc(c.docente)} · ${esc(c.auxiliar)} · Mód ${c.modulo}</div></td>
+        <td>${chip('Lista ✓', 'ok')} ${chip('Fotos ' + c.fotosLeidas + '/' + c.nlabs, c.fotosLeidas >= c.nlabs ? 'ok' : '')} ${chip(c.notasCompletas ? 'Notas ✓' : 'Notas en curso', c.notasCompletas ? 'ok' : '')} ${chip(c.cronograma ? 'Cronograma ✓' : 'Cronograma', c.cronograma ? 'ok' : '')} ${chip('Informe ' + c.informeListos + '/' + c.nlabs, c.informeListos >= c.nlabs ? 'ok' : '')} ${chip(c.planilla ? 'Planilla ✓' : 'Planilla', c.planilla ? 'ok' : '')}</td>
+        <td>${estadoChip(c.estado)}</td><td><button class="link" data-c="${esc(c.clave)}">Ver ›</button></td></tr>`).join('')}</tbody></table>` : '<div class="vacio">No hay cursos con este filtro.</div>'}</div>
+    <div class="grid2"><div class="card"><h2>Asistencia promedio por materia</h2>${barras(r.materias.filter(m => m.asistencia != null).map(m => ({ nombre: m.materia, n: m.asistencia, txt: m.asistencia + '%' })), 100)}</div>
+      <div class="card"><h2>Habilitados por materia</h2>${barras(r.materias.filter(m => m.habil != null).map(m => ({ nombre: m.materia, n: m.habil, txt: m.habil + '%' })), 100)}</div></div>
+    <div class="card"><h2>Estudiantes por carrera · Física y Química</h2><div class="sub">Cuánto aporta cada carrera a Ciencias Básicas · Total: ${r.carreras.total.reduce((s, x) => s + x.n, 0)}</div>${barras(r.carreras.total)}</div>
+    <div class="grid2"><div class="card"><h2>Estudiantes por carrera · Física</h2><div class="sub">Total: ${r.carreras.fisica.reduce((s, x) => s + x.n, 0)}</div>${barras(r.carreras.fisica)}</div>
+      <div class="card"><h2>Estudiantes por carrera · Química</h2><div class="sub">Total: ${r.carreras.quimica.reduce((s, x) => s + x.n, 0)}</div>${barras(r.carreras.quimica, 0, 'q')}</div></div>
+    <div class="grid2"><div class="card"><h2>Descargar lo oficial</h2>${r.oficiales ? '<div class="fila">' + drv('Estadísticas 1 · ' + semTxt(S.per), r.oficiales.e1) + drv('Base de datos de uso · Física', r.oficiales.fis) + drv('Base de datos de uso · Química', r.oficiales.qmc) + drv('Planillas firmadas del módulo', d.listas) + '</div>' : '<div class="sub">Todavía no hay estadísticas de este semestre.</div>'}</div>
+      <div class="card"><h2>SOS Académico</h2><div class="fila">${chip('Sin revisar ' + r.sos.sinRevisar, 'av')} ${chip('Revisados ' + r.sos.revisados, 'ok')}<button class="link" id="irSos">Ir a SOS Académico ›</button></div></div></div>`;
+  $$('[data-lab]', main).forEach(b => b.onclick = () => { S.panelLab = b.dataset.lab; go('panel', p); });
+  $('#solo').onchange = e => go('panel', { solo: e.target.checked });
+  $$('[data-c]', main).forEach(b => b.onclick = () => go('curso', { clave: b.dataset.c }));
+  $('#irSos').onclick = () => go('sos');
+};
+
+/* ============================== SOS (administrativos revisan · ingeniera ve) ============================== */
+PAG.sos = async (main, p) => {
+  const r = await api('apiSos', S.per, S.mod); if (err(r)) return;
+  const fm = p.fm == null ? 'todos' : p.fm;
+  const pend = r.pendientes.filter(x => fm === 'todos' ? true : fm === 'sin' ? x.modulo === '' : String(x.modulo) === String(fm));
+  let idx = Math.max(0, pend.findIndex(x => x.id === p.id));
+  const modsPend = {}; r.pendientes.forEach(x => { const k = x.modulo === '' ? 'sin' : x.modulo; modsPend[k] = (modsPend[k] || 0) + 1; });
+  main.innerHTML = `${r.soloVer ? '<div class="soloVer">Solo para ver. Lo editan los administrativos.</div>' : ''}<h1>SOS Académico</h1>
+    <div class="sub">Talleres de nivelación y ayudantías · aparte del laboratorio · solo administrativos e ingeniera</div>
+    <div class="grid3" style="margin:14px 0"><div class="kpi"><b>${r.kpi.ayudantes}</b><span>Ayudantes</span></div><div class="kpi"><b>${r.kpi.clases}</b><span>Clases dadas (revisadas)</span></div><div class="kpi"><b>${r.kpi.horas}</b><span>Horas</span></div><div class="kpi"><b>${r.kpi.pendientes}</b><span>Informes sin revisar</span></div></div>
+    ${r.soloVer ? '' : `<div class="card"><div class="fila" style="justify-content:space-between"><h2>Revisar informes · ${r.pendientes.length} pendientes</h2><a href="${r.carpetas.sinRevisar}" target="_blank">Carpeta sin revisar ↗</a></div>
+      <div class="fila" style="margin:6px 0">Ver: <button class="btn ${fm === 'todos' ? '' : 'sec'} peq" data-fm="todos">Todos (${r.pendientes.length})</button>${Object.keys(modsPend).map(k => '<button class="btn ' + (String(fm) === String(k) ? '' : 'sec') + ' peq" data-fm="' + k + '">' + (k === 'sin' ? 'Sin módulo' : 'Módulo ' + k) + ' (' + modsPend[k] + ')</button>').join('')}</div>
+      ${pend.length ? '<div class="fila" style="justify-content:space-between"><button class="btn sec peq" id="ant">‹ Anterior</button><select id="selI">' + pend.map((x, i) => '<option value="' + i + '">' + (i + 1) + '. ' + esc(x.ayudante) + ' · ' + esc(x.materia || '—') + (x.modulo !== '' ? ' · Mod ' + x.modulo : ' · sin módulo') + '</option>').join('') + '</select><button class="btn sec peq" id="sig">Siguiente ›</button></div><div id="rev" style="margin-top:12px"></div>' : '<div class="vacio">No hay informes pendientes. ✓</div>'}</div>`}
+    <div class="card tabla"><div class="fila" style="justify-content:space-between"><h2>Ayudantías ${S.mod === '' ? 'del semestre' : 'del módulo ' + S.mod}</h2>${r.soloVer ? '' : '<button class="btn sec peq" id="addA">Agregar ayudante</button>'}</div>
+      <div class="sub">Una fila por materia. Un ayudante puede tener varias, y las bimodulares salen en sus dos módulos.</div>
+      ${r.ayudantias.length ? '<table><thead><tr><th>Módulo(s)</th><th>Ayudante</th><th>Materia</th><th>Grupo</th><th>Horario</th><th>Clases</th><th>Horas</th><th>Informe</th><th></th></tr></thead><tbody>' + r.ayudantias.map((a, i) => '<tr><td>' + esc(a.modulos) + (a.bimodular ? ' ' + chip('Bimodular', 'av') : '') + '</td><td>' + esc(a.ayudante) + '</td><td>' + esc(a.materia) + '</td><td>' + esc(a.grupo) + '</td><td>' + esc(a.horario) + '</td><td>' + (a.clases || '—') + '</td><td>' + (a.clases ? a.clases * 2 : '—') + '</td><td>' + chip(a.informe, a.informe === 'Revisado ✓' ? 'ok' : a.informe === 'Sin revisar' ? 'av' : 'mal') + '</td><td>' + (r.soloVer ? '' : '<button class="link" data-ea="' + i + '">Editar</button>') + '</td></tr>').join('') + '</tbody></table>' : '<div class="vacio">No hay ayudantías aquí. Salen de la programación (columna SOS académico) o se agregan a mano.</div>'}
+      <div class="fila" style="margin-top:10px"><button class="btn" id="horas">Descargar informe de horas (Excel)</button><a href="${r.carpetas.revisados}" target="_blank">Carpeta de revisados ↗</a></div></div>
+    <div class="card"><h2>Estudiantes por carrera (SOS)</h2>${barras(r.porCarrera)}</div>`;
+  $$('[data-fm]', main).forEach(b => b.onclick = () => go('sos', { fm: b.dataset.fm }));
+  $('#horas').onclick = async () => { api.txt = 'Armando el informe de horas…'; const f = await api('apiSosHoras', S.per); if (!err(f)) bajar(f); };
+  const editarA = a => {
+    a = a || { periodo: S.per, modulo: S.mod === '' ? S.actual.modulo : S.mod, bimodular: false };
+    modal(`<h2>${a.id ? 'Editar' : 'Agregar'} ayudantía</h2><div class="campo"><label>Ayudante</label><input id="ay" list="lay" value="${esc(a.ayudante)}"><datalist id="lay">${r.ayudantes.map(x => '<option>' + esc(x) + '</option>').join('')}</datalist></div>
+      <div class="campo"><label>Materia</label><input id="ma" value="${esc(a.materia)}"></div><div class="fila"><div class="campo"><label>Sigla</label><input id="si" value="${esc(a.sigla)}"></div><div class="campo"><label>Grupo</label><input id="gr" value="${esc(a.grupo)}"></div></div>
+      <div class="fila"><div class="campo"><label>Módulo de inicio</label><select id="mo">${MODS.map(m => '<option' + (m === +a.modulo ? ' selected' : '') + '>' + m + '</option>').join('')}</select></div><label><input type="checkbox" id="bi" ${a.bimodular ? 'checked' : ''}> Bimodular (dura 2 módulos)</label></div>
+      <div class="campo"><label>Horario</label><input id="ho" value="${esc(a.horario)}"></div><div class="campo"><label>Lugar</label><input id="lu" value="${esc(a.lugar)}"></div><div class="campo"><label>Docente de la materia</label><input id="do" value="${esc(a.docente)}"></div>
+      <div class="fila"><button class="btn" id="ok">Guardar</button>${a.id ? '<button class="btn sec" id="anu">Anular</button>' : ''}<button class="btn sec" data-cerrar>Cancelar</button></div>`,
+      (m, cerrar) => {
+        const enviar = async anular => { const y = await api('apiSosAyudantia', { id: a.id, periodo: a.periodo || S.per, ayudante: $('#ay', m).value, materia: $('#ma', m).value, sigla: $('#si', m).value, grupo: $('#gr', m).value, modulo: $('#mo', m).value, bimodular: $('#bi', m).checked, horario: $('#ho', m).value, lugar: $('#lu', m).value, docente: $('#do', m).value, anular }); if (!err(y)) { cerrar(); go('sos', p); } };
+        $('#ok', m).onclick = () => enviar(false); if ($('#anu', m)) $('#anu', m).onclick = () => enviar(true);
+      });
+  };
+  if ($('#addA')) $('#addA').onclick = () => editarA();
+  $$('[data-ea]', main).forEach(b => b.onclick = () => editarA(r.ayudantias[+b.dataset.ea]));
+  if (r.soloVer || !pend.length) return;
+  const abrir = async i => {
+    idx = (i + pend.length) % pend.length; $('#selI').value = idx;
+    const x = await api('apiSosInforme', pend[idx].id); if (err(x)) return;
+    const ia = x.ia || {}, car = Object.assign({}, x.carrerasGuardadas || ia.carreras || {});
+    const ayus = r.ayudantes.slice(); if (ia.ayudante && ayus.indexOf(ia.ayudante) < 0) ayus.unshift(ia.ayudante); if (x.ayudante && ayus.indexOf(x.ayudante) < 0) ayus.unshift(x.ayudante);
+    const mod0 = x.modulo !== '' ? x.modulo : (ia.modulo != null ? ia.modulo : '');
+    const otras = Object.keys(car).filter(k => r.carreras.indexOf(k) < 0);
+    $('#rev').innerHTML = `<div class="grid2"><div><iframe id="vis" title="Informe" style="width:100%;height:620px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe><div class="sub">${esc(x.nombre)} · <a href="${x.url}" target="_blank">abrir en Drive</a></div></div>
+      <div><h3>Datos del informe</h3><div class="sub">La IA los deja llenos para ahorrarte tiempo, pero lo que vale es lo que ustedes pongan aquí.</div>
+      <div class="campo"><label>Ayudante</label><select id="ay">${ayus.map(a => '<option' + (a === (x.ayudante || ia.ayudante) ? ' selected' : '') + '>' + esc(a) + '</option>').join('')}</select><span class="sub">Sale el de la carátula, pero lo puedes cambiar si la copiaron de otro.</span></div>
+      <div class="campo"><label>Ayudantía(s)</label><div id="ayuL"></div></div>
+      <div class="fila"><div class="campo"><label>Módulo</label><select id="mo"><option value="">Elegir…</option>${MODS.map(m => '<option' + (String(m) === String(mod0) ? ' selected' : '') + '>' + m + '</option>').join('')}</select></div>
+        <div class="campo"><label>Clases dadas</label><input id="cl" inputmode="numeric" value="${esc(x.clases || ia.clases || '')}" style="width:90px"></div><div class="campo"><label>Horas</label><b id="hs">—</b></div></div>
+      <div class="campo"><label>Estudiantes por carrera</label><div class="tabla" style="max-height:260px;overflow:auto"><table>${r.carreras.concat(otras).map((k, i) => '<tr><td style="font-size:13px">' + esc(k) + '</td><td><input data-car="' + esc(k) + '" inputmode="numeric" value="' + esc(car[k] || '') + '" style="width:70px"></td></tr>').join('')}</table></div><b id="tot"></b></div>
+      <div class="campo"><label>Nota (opcional)</label><input id="no" value="${esc(x.nota || '')}"></div>
+      <button class="btn" id="conf">Confirmar y archivar</button><div class="sub" style="margin-top:6px">Al confirmar: las clases y los estudiantes por carrera se suman al informe de horas, el archivo se renombra y pasa a Revisados, y pasa solo al siguiente.</div></div></div>`;
+    $('#vis').src = blobUrl(x.pdf, 'application/pdf');
+    const pintarAyu = () => { const a = $('#ay').value; const mias = r.todas.filter(y => y.ayudante.toUpperCase() === a.toUpperCase()); $('#ayuL').innerHTML = mias.length ? mias.map(y => '<label style="display:block"><input type="checkbox" value="' + y.id + '"' + (x.ayudantias.indexOf(y.id) >= 0 || mias.length === 1 ? ' checked' : '') + '> ' + esc(y.materia) + ' · Grupo ' + esc(y.grupo) + ' · Mod ' + esc(y.modulos) + '</label>').join('') : '<span class="sub">Este ayudante no tiene ayudantías cargadas (agrégala abajo).</span>'; };
+    const tot = () => { let t = 0; $$('[data-car]').forEach(i => { i.value = i.value.replace(/\D/g, ''); t += +i.value || 0; }); $('#tot').textContent = 'Total: ' + t; const c = $('#cl').value.replace(/\D/g, ''); $('#cl').value = c; $('#hs').textContent = c ? (c * 2) + ' (clases × 2)' : '—'; };
+    $('#ay').onchange = pintarAyu; pintarAyu(); $$('[data-car]').forEach(i => i.oninput = tot); $('#cl').oninput = tot; tot();
+    $('#conf').onclick = async () => {
+      const carr = {}; $$('[data-car]').forEach(i => { if (i.value) carr[i.dataset.car] = +i.value; });
+      const sel = $$('#ayuL input:checked').map(i => i.value), mats = r.todas.filter(y => sel.indexOf(y.id) >= 0).map(y => y.materia);
+      const y = await api('apiSosConfirmar', x.id, { ayudante: $('#ay').value, ayudantias: sel, materia: mats.filter((m, i) => mats.indexOf(m) === i).join(' y ') || x.materia, modulo: $('#mo').value, clases: $('#cl').value, carreras: carr, nota: $('#no').value });
+      if (err(y)) return; toast('Informe revisado y archivado.'); go('sos', { fm, id: y.siguiente });
+    };
+  };
+  $('#selI').onchange = e => abrir(+e.target.value); $('#ant').onclick = () => abrir(idx - 1); $('#sig').onclick = () => abrir(idx + 1);
+  abrir(idx);
+};
+
+/* ============================== HISTÓRICO ============================== */
+PAG.hist = async (main, p) => {
+  const r = await api('apiHistorico'); if (err(r)) return;
+  const f = Object.assign({ per: '', mod: '', mat: '', sper: '', smod: '', smat: '' }, p);
+  const unicos = (l, k) => l.map(x => String(x[k])).filter((x, i, a) => x && a.indexOf(x) === i).sort();
+  const lab = r.lab.filter(x => (!f.per || x.periodo === f.per) && (f.mod === '' || String(x.modulo) === String(f.mod)) && (!f.mat || x.materia === f.mat));
+  const sos = r.sos.filter(x => (!f.sper || x.periodo === f.sper) && (f.smod === '' || String(x.modulo) === String(f.smod)) && (!f.smat || x.materia === f.smat));
+  const filtros = (pre, l) => `<select data-h="${pre}per"><option value="">Todos los semestres</option>${unicos(l, 'periodo').reverse().map(x => '<option' + (f[pre + 'per'] === x ? ' selected' : '') + '>' + x + '</option>').join('')}</select>
+    <select data-h="${pre}mod"><option value="">Todos los módulos</option>${MODS.map(m => '<option value="' + m + '"' + (String(f[pre + 'mod']) === String(m) ? ' selected' : '') + '>Módulo ' + m + '</option>').join('')}</select>
+    <select data-h="${pre}mat"><option value="">Todas las materias</option>${unicos(l, 'materia').map(x => '<option' + (f[pre + 'mat'] === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('')}</select>`;
+  main.innerHTML = `<h1>Histórico de materias</h1><div class="sub">Quién dio qué materia, con qué docente y en qué semestre y módulo. Solo para consultar: aquí no se cambia nada.</div>
+    <div class="card tabla" style="margin-top:14px"><div class="fila" style="justify-content:space-between"><h2>Laboratorio</h2><button class="btn sec peq" id="xl">Descargar en Excel</button></div>
+      <div class="fila" style="margin-bottom:8px">${filtros('', r.lab)}</div>
+      ${lab.length ? '<table><thead><tr><th>Semestre</th><th>Mód.</th><th>Materia</th><th>Grupo</th><th>Docente</th><th>Auxiliar</th><th>Est.</th><th>Estado</th><th></th></tr></thead><tbody>' + lab.map((x, i) => '<tr><td>' + esc(x.periodo) + '</td><td>' + x.modulo + '</td><td>' + esc(x.materia) + '</td><td>' + esc(x.grupo) + '</td><td>' + esc(x.docente) + '</td><td>' + esc(x.auxiliar) + (x.apoyo ? ' · apoyo ' + esc(x.apoyo) : '') + (x.cambios.length ? '<div class="sub">' + x.cambios.map(c => esc(c.fecha + ': ' + c.de + ' → ' + c.a + ' (por ' + c.por + ')')).join('<br>') + '</div>' : '') + '</td><td>' + esc(x.est) + '</td><td>' + estadoChip(x.estado) + '</td><td>' + (x.ver ? '<button class="link" data-c="' + esc(x.clave) + '">Ver ›</button>' : '') + '</td></tr>').join('') + '</tbody></table>' : '<div class="vacio">Nada con estos filtros.</div>'}
+      <div class="sub">"A → B" quiere decir que el grupo cambió de auxiliar a mitad de módulo.</div></div>
+    ${r.verSos ? `<div class="card tabla"><div class="fila" style="justify-content:space-between"><h2>SOS académico</h2><button class="btn sec peq" id="xs">Descargar en Excel</button></div>
+      <div class="fila" style="margin-bottom:8px">${filtros('s', r.sos)}</div>
+      ${sos.length ? '<table><thead><tr><th>Semestre</th><th>Módulos</th><th>Ayudante</th><th>Materia</th><th>Grupo</th><th>Dura</th><th>Clases</th><th>Horas</th><th>Informe</th></tr></thead><tbody>' + sos.map(x => '<tr><td>' + esc(x.periodo) + '</td><td>' + esc(x.modulos) + '</td><td>' + esc(x.ayudante) + '</td><td>' + esc(x.materia) + '</td><td>' + esc(x.grupo) + '</td><td>' + (x.bimodular ? 'Bimodular' : '—') + '</td><td>' + esc(x.clases || '—') + '</td><td>' + esc(x.horas || '—') + '</td><td>' + chip(x.estado, x.estado === 'Revisado ✓' ? 'ok' : x.estado === 'Falta informe' ? 'mal' : 'av') + '</td></tr>').join('') + '</tbody></table>' : '<div class="vacio">Nada con estos filtros.</div>'}
+      <div class="sub">Solo lo ven administrativos e ingeniera. Las bimodulares salen en una sola fila con sus dos módulos.</div></div>` : ''}`;
+  $$('[data-h]', main).forEach(s => s.onchange = () => { f[s.dataset.h] = s.value; go('hist', f); });
+  $$('[data-c]', main).forEach(b => b.onclick = () => go('curso', { clave: b.dataset.c }));
+  $('#xl').onclick = async () => { const y = await api('apiExcel', 'Historico laboratorio', ['Semestre', 'Módulo', 'Materia', 'Grupo', 'Docente', 'Auxiliar', 'Apoyo', 'Estudiantes', 'Estado'], lab.map(x => [x.periodo, x.modulo, x.materia, x.grupo, x.docente, x.auxiliar, x.apoyo, x.est, x.estado])); if (!err(y)) bajar(y); };
+  if ($('#xs')) $('#xs').onclick = async () => { const y = await api('apiExcel', 'Historico SOS', ['Semestre', 'Módulos', 'Ayudante', 'Materia', 'Grupo', 'Bimodular', 'Clases', 'Horas', 'Informe'], sos.map(x => [x.periodo, x.modulos, x.ayudante, x.materia, x.grupo, x.bimodular ? 'SI' : 'NO', x.clases, x.horas, x.estado])); if (!err(y)) bajar(y); };
+};
+
+/* ============================== AYUDANTE SOS: MIS INFORMES ============================== */
+PAG.sosMis = async (main) => {
+  const r = await api('apiSosMio'); if (err(r)) return;
+  S.sosMio = r;
+  const falta = r.modulos.reduce((s, m) => s + m.items.filter(x => !x.informe && m.pasado).length, 0);
+  main.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>Mis informes</h1><div class="sub">${semTxt(r.periodo)}. Las clases y horas las anota el lab cuando revisa tu informe.</div></div><button class="btn" id="hacer">+ Hacer informe</button></div>
+    <div class="grid2" style="margin-top:14px"><div class="card"><div class="fila" style="justify-content:space-between"><h2>Informes del semestre</h2>${falta ? chip('Te falta ' + falta, 'mal') : chip('Al día ✓', 'ok')}</div>
+      ${r.modulos.map(m => '<div class="lab" style="display:block"><b>Mod ' + m.modulo + '</b>' + (m.items.length ? m.items.map(x => '<div class="fila" style="justify-content:space-between;margin-top:6px"><div>' + esc(x.ayudantia.materia) + ' · Grupo ' + esc(x.ayudantia.grupo) + (x.ayudantia.bimodular ? ' ' + chip('Mod ' + x.ayudantia.modulos, 'av') : '') + (x.informe ? '<div class="sub">' + esc(x.informe.nombre) + '</div>' : '') + '</div><div>' +
+        (x.informe ? (x.informe.estado === 'REVISADO' ? chip('Revisado ✓ · ' + x.informe.clases + ' clases', 'ok') : chip('Subido · sin revisar', 'av')) : (m.pasado ? chip('Falta tu informe', 'mal') + ' <button class="link" data-h="' + m.modulo + '|' + x.ayudantia.id + '|subir">Subirlo</button> · <button class="link" data-h="' + m.modulo + '|' + x.ayudantia.id + '|llenar">Llenarlo aquí</button>' : chip('Todavía no'))) + '</div></div>').join('') : '<div class="sub">Sin ayudantía este módulo</div>') + '</div>').join('')}
+      <div class="fila" style="margin-top:10px"><span>Clases revisadas: <b>${r.clases}</b></span><span>Horas: <b>${r.clases * 2}</b></span></div></div>
+    <div><div class="card"><h2>Descargar</h2><div class="lab"><div><b>Modelo de informe (Word)</b><div class="sub">El formato oficial PO-PRE-115-1 en blanco.</div></div><button class="btn sec peq" id="modelo">Descargar</button></div>
+      <div class="lab" style="display:block"><b>Lista de estudiantes del curso</b><div class="sub">La que sube el lab (PDF de Admisiones).</div>
+      ${r.listas.length ? '<div class="fila" style="margin-top:6px"><select id="lis">' + r.listas.map(l => '<option value="' + l.archivo + '">' + esc(l.texto) + '</option>').join('') + '</select><button class="btn sec peq" id="bajL">Descargar lista en PDF</button></div>' : '<div class="sub" style="margin-top:6px">Todavía no subieron la lista de tus materias.</div>'}</div></div>
+      <div class="sub">Esta cuenta no ve nada del laboratorio ni de otros semestres: solo baja listas y maneja sus informes del SOS.</div></div></div>`;
+  $('#hacer').onclick = () => go('sosHacer');
+  $$('[data-h]', main).forEach(b => b.onclick = () => { const [m, id, modo] = b.dataset.h.split('|'); go('sosHacer', { modulo: +m, ayu: id, modo }); });
+  $('#modelo').onclick = async () => { const f = await api('apiSosDescargar', 'modelo', ''); if (!err(f)) bajar(f); };
+  if ($('#bajL')) $('#bajL').onclick = async () => { const f = await api('apiSosDescargar', 'lista', $('#lis').value); if (!err(f)) bajar(f); };
+};
+
+/* ============================== AYUDANTE SOS: HACER INFORME ============================== */
+const BASE_CONC = m => 'La implementación de los talleres de nivelación del Programa SOS Académico en ' + m + ' ha demostrado ser una estrategia valiosa para apoyar a los estudiantes con dificultades en esta asignatura, brindándoles un espacio de refuerzo y práctica que contribuye a su formación académica.';
+const BASE_REC = 'Se recomienda fortalecer el desarrollo de ejercicios prácticos, fomentar una mayor participación de los estudiantes, utilizar ejemplos aplicados a situaciones reales y proporcionar material de apoyo para el estudio independiente.';
+PAG.sosHacer = async (main, p) => {
+  const r = S.sosMio && S.sosMio.periodo === (S.u.periodo) ? S.sosMio : await api('apiSosMio'); if (err(r)) return; S.sosMio = r;
+  const b = r.borrador || {};
+  const d = Object.assign({ modulo: '', ayudantias: [], modo: '', clases: [{ fecha: '', tema: '', asistentes: '' }], horario: '', lugar: '', docente: '', carreras: {}, participantes: '', progreso: '', retro: '', conclusiones: '', recomendaciones: BASE_REC, fotos: [], listaFirmada: [] }, b);
+  if (p.modulo != null) d.modulo = p.modulo; if (p.ayu) d.ayudantias = [p.ayu]; if (p.modo) d.modo = p.modo;
+  let archivo = null, tGuardar = null;
+  const ayuSel = () => r.ayudantias.filter(a => d.ayudantias.indexOf(a.id) >= 0);
+  const autoguardar = () => { if (d.modo !== 'llenar') return; clearTimeout(tGuardar); tGuardar = setTimeout(async () => { const y = await call('apiSosBorrador', S.token, d).catch(() => null); if (y && y.hora && $('#guardado')) $('#guardado').textContent = 'Borrador guardado ' + y.hora; }, 2500); };
+  const pintar = () => {
+    const a0 = ayuSel()[0], mat = a0 ? a0.materia : '[materia]';
+    if (!d.conclusiones && a0) d.conclusiones = BASE_CONC(mat);
+    if (!d.docente && a0) d.docente = a0.docente;
+    main.innerHTML = `<button class="link" id="volver">‹ Mis informes</button><h1 style="margin-top:8px">Hacer informe</h1><div class="sub">Primero dinos de qué ayudantía es. Después eliges si subes tu archivo o lo llenas aquí.</div>
+      <div class="card" style="margin-top:14px"><h2>1. ¿De qué ayudantía es?</h2><div class="grid2"><div class="campo"><label>Módulo en que EMPEZÓ *</label><select id="mo"><option value="">Elige el módulo de inicio…</option>${MODS.map(m => '<option value="' + m + '"' + (String(d.modulo) === String(m) ? ' selected' : '') + '>Módulo ' + m + (r.actual.modulo === m && r.actual.periodo === r.periodo ? ' (actual)' : '') + '</option>').join('')}</select>
+        <span class="sub">Sin el módulo de inicio no se puede guardar.</span></div>
+        <div class="campo"><label>Materia y grupo *</label>${r.ayudantias.length ? r.ayudantias.map(a => '<label style="display:block"><input type="checkbox" value="' + a.id + '"' + (d.ayudantias.indexOf(a.id) >= 0 ? ' checked' : '') + ' data-ayu> ' + esc(a.materia) + ' · Grupo ' + esc(a.grupo) + ' · Mod ' + esc(a.modulos) + '</label>').join('') : '<span class="aviso av">No tienes ayudantías cargadas este semestre. Avisa al lab.</span>'}
+        <span class="sub">Sale de tus ayudantías. Si das dos materias, marcas las dos.</span></div></div>
+        <div class="sub">Si tu materia es bimodular (como Matemática empresarial), pon el módulo donde empezó. El sistema ya sabe que sigue en el siguiente y no la cuenta dos veces.</div></div>
+      <div class="card"><h2>2. ¿Cómo lo quieres hacer?</h2><div class="pasos"><div class="op ${d.modo === 'subir' ? 'on' : ''}" data-modo="subir"><b>${d.modo === 'subir' ? '✓ ' : ''}Subir mi archivo</b><div class="sub">Ya lo hiciste en Word o PDF con el modelo. Lo subes y listo.</div></div>
+        <div class="op ${d.modo === 'llenar' ? 'on' : ''}" data-modo="llenar"><b>${d.modo === 'llenar' ? '✓ ' : ''}Llenarlo aquí</b><div class="sub">Llenas los datos y el sistema arma el Word y el PDF con el formato oficial.</div></div></div></div>
+      <div id="paso3"></div>`;
+    $('#volver').onclick = () => go('sosMis');
+    $('#mo').onchange = e => { d.modulo = e.target.value === '' ? '' : +e.target.value; revisar(); autoguardar(); };
+    $$('[data-ayu]', main).forEach(c => c.onchange = () => { d.ayudantias = $$('[data-ayu]:checked', main).map(x => x.value); pintar(); autoguardar(); });
+    $$('[data-modo]', main).forEach(o => o.onclick = () => { d.modo = o.dataset.modo; pintar(); });
+    if (d.modo === 'subir') paso3Subir(); else if (d.modo === 'llenar') paso3Llenar(mat);
+    revisar();
+  };
+  const paso3Subir = () => {
+    $('#paso3').innerHTML = `<div class="card"><h2>3. Sube tu archivo</h2><div class="drop" id="dI">${archivo ? '📄 ' + esc(archivo.nombre) : 'Elige o arrastra tu informe Word o PDF, con el nombre que sea'}</div><div id="falta"></div>
+      <div class="fila" style="margin-top:10px"><button class="btn" id="guardarI">Guardar informe</button><button class="link" id="mod">¿No tienes el modelo? Descárgalo</button></div>
+      <div class="sub">Se guarda en SOS ACADEMICO › SEMESTRE ${r.periodo.slice(-1)} › Informes sin revisar y aparece en Mis informes.</div></div>`;
+    zona($('#dI'), '.pdf,.docx,.doc', false, async fs => { archivo = await leer(fs[0]); paso3Subir(); revisar(); });
+    $('#mod').onclick = async () => { const f = await api('apiSosDescargar', 'modelo', ''); if (!err(f)) bajar(f); };
+    $('#guardarI').onclick = async () => { const y = await api('apiSosSubir', { modulo: d.modulo, ayudantias: d.ayudantias, nombre: archivo.nombre, mime: archivo.mime, b64: archivo.b64 }); if (!err(y)) { toast('Informe guardado: ' + y.nombre, 6000); S.sosMio = null; go('sosMis'); } };
+  };
+  const paso3Llenar = mat => {
+    const per = r.periodo, rom = per.slice(-1) === '1' ? 'I' : 'II';
+    $('#paso3').innerHTML = `<div class="card"><div class="fila" style="justify-content:space-between"><h2>3. Llena tu informe</h2><span class="sub" id="guardado">Borrador · se guarda solo</span></div>
+      <div class="sub">El sistema lo arma con el formato oficial PO-PRE-115-1. Los textos fijos ya van puestos.</div>
+      <div class="fila" style="gap:24px;margin:10px 0"><span>Semestre: <b>${rom}-${per.slice(0, 4)}</b></span><span>Área: <b>Académica</b></span><span>Auxiliar: <b>${esc(S.u.completo)}</b></span><span>Fecha del informe: <b>la del día que lo generas</b></span></div>
+      <h3>2. Programa ejecutado</h3><div class="sub">Una fila por clase dada. La cantidad de clases se cuenta sola.</div>
+      <table><thead><tr><th>N°</th><th>Fecha</th><th>Tema</th><th>Asistentes</th><th></th></tr></thead><tbody>${d.clases.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><input type="date" data-c="' + i + '" data-k="fecha" value="' + esc(c.fecha) + '"></td><td><input data-c="' + i + '" data-k="tema" value="' + esc(c.tema) + '" style="width:100%"></td><td><input data-c="' + i + '" data-k="asistentes" value="' + esc(c.asistentes) + '" inputmode="numeric" style="width:70px"></td><td><button class="link" data-x="' + i + '">quitar</button></td></tr>').join('')}</tbody></table>
+      <button class="btn sec peq" id="addC" style="margin-top:6px">+ Agregar clase</button> <span class="sub" id="cuentaC"></span>
+      <div class="grid3" style="margin-top:10px"><div class="campo"><label>Horario *</label><input id="ho" value="${esc(d.horario)}" placeholder="martes y jueves de 13:30 a 15:30"></div>
+        <div class="campo"><label>Lugar *</label><input id="lu" list="aulas" value="${esc(d.lugar)}" placeholder="Aula E-631"><datalist id="aulas"><option>Aula E-631</option><option>Virtual</option></datalist></div>
+        <div class="campo"><label>Docente de la materia</label><input id="do" value="${esc(d.docente)}"></div></div>
+      <h3>3. Resultados obtenidos</h3><div class="sub">Las carreras se sacan solas de la lista firmada. Llenarlas aquí es opcional.</div>
+      <details style="margin:6px 0"><summary>Estudiantes por carrera (opcional)</summary><div class="grid3">${r.carreras.map(k => '<label class="fila" style="justify-content:space-between;font-size:13px">' + esc(k) + ' <input data-car="' + esc(k) + '" value="' + esc(d.carreras[k] || '') + '" inputmode="numeric" style="width:60px"></label>').join('')}</div></details>
+      <div class="campo"><label>Progreso que notaste</label><textarea id="pr">${esc(d.progreso)}</textarea></div>
+      <div class="campo"><label>Qué dijeron los estudiantes</label><textarea id="re">${esc(d.retro)}</textarea></div>
+      <h3>4 y 5. Conclusiones y recomendaciones</h3><div class="sub">Ya viene un texto base. Cámbialo o agrégale lo tuyo.</div>
+      <div class="campo"><label>Conclusiones</label><textarea id="co">${esc(d.conclusiones)}</textarea></div><div class="campo"><label>Recomendaciones</label><textarea id="rc">${esc(d.recomendaciones)}</textarea></div>
+      <h3>6 y 7. Fotos y anexos</h3><div class="sub">La lista firmada es obligatoria: es la prueba de las clases.</div>
+      <div class="fila" style="margin:8px 0"><button class="btn sec peq" id="addFo">+ Foto de clase</button> <span class="sub">${d.fotos.length} foto(s)</span> <button class="btn sec peq" id="addLi">+ Lista de asistencia firmada *</button> <span class="sub">${d.listaFirmada.length} página(s)</span></div>
+      <div id="falta"></div><button class="btn" id="gen">Generar y entregar (Word y PDF)</button></div>`;
+    $$('[data-c]', main).forEach(el => el.oninput = el.onchange = () => { let v = el.value; if (el.dataset.k === 'asistentes') { v = v.replace(/\D/g, ''); el.value = v; } d.clases[+el.dataset.c][el.dataset.k] = v; revisar(); autoguardar(); });
+    $$('[data-x]', main).forEach(bt => bt.onclick = () => { d.clases.splice(+bt.dataset.x, 1); if (!d.clases.length) d.clases.push({ fecha: '', tema: '', asistentes: '' }); pintar(); autoguardar(); });
+    $('#addC').onclick = () => { d.clases.push({ fecha: '', tema: '', asistentes: '' }); pintar(); };
+    [['ho', 'horario'], ['lu', 'lugar'], ['do', 'docente'], ['pr', 'progreso'], ['re', 'retro'], ['co', 'conclusiones'], ['rc', 'recomendaciones']].forEach(x => $('#' + x[0]).oninput = e => { d[x[1]] = e.target.value; revisar(); autoguardar(); });
+    $$('[data-car]', main).forEach(el => el.oninput = () => { el.value = el.value.replace(/\D/g, ''); d.carreras[el.dataset.car] = el.value; autoguardar(); });
+    const subirFotos = async k => { const fs = await elegir('image/*', true); for (const fl of fs) { const f = await leer(fl); const y = await api('apiSosFoto', f.nombre, f.mime, f.b64); if (!err(y)) d[k].push(y.id); } if (fs.length) { autoguardar(); pintar(); } };
+    $('#addFo').onclick = () => subirFotos('fotos'); $('#addLi').onclick = () => subirFotos('listaFirmada');
+    $('#gen').onclick = async () => { api.txt = 'Armando tu informe…'; const y = await api('apiSosGenerar', d); if (y.faltan) return revisar(y.faltan); if (!err(y)) { bajar(y.docx); toast('Informe entregado: ' + y.nombre, 6000); S.sosMio = null; go('sosMis'); } };
+  };
+  const revisar = deServidor => {
+    const f = [];
+    if (d.modulo === '' || d.modulo == null) f.push('elegir el módulo de inicio (paso 1)');
+    if (!d.ayudantias.length) f.push('elegir la materia y grupo (paso 1)');
+    if (d.modo === 'subir' && !archivo) f.push('elegir tu archivo');
+    if (d.modo === 'llenar') {
+      const hoy = new Date().toISOString().slice(0, 10);
+      d.clases.forEach((c, i) => { if (!c.fecha) f.push('la fecha de la clase ' + (i + 1)); else if (c.fecha > hoy) f.push('la clase ' + (i + 1) + ' tiene una fecha que todavía no llegó'); else if (c.fecha.slice(0, 4) !== r.periodo.slice(0, 4)) f.push('la clase ' + (i + 1) + ' no es del año ' + r.periodo.slice(0, 4)); if (!String(c.tema).trim()) f.push('el tema de la clase ' + (i + 1)); });
+      if (!d.horario) f.push('el horario'); if (!d.lugar) f.push('el lugar'); if (!d.listaFirmada.length) f.push('la lista de asistencia firmada');
+      ['progreso', 'retro', 'conclusiones', 'recomendaciones'].forEach(k => r.ejemplos.forEach(x => { if (String(d[k] || '').indexOf(x) >= 0) f.push('quitar el texto de ejemplo "' + x + '"'); }));
+      const n = d.clases.length, as = d.clases.map(c => +c.asistentes || 0), prom = as.reduce((s, x) => s + x, 0) / n;
+      if ($('#cuentaC')) $('#cuentaC').textContent = n + ' clase(s) · promedio ' + prom.toFixed(2) + ' asistentes por clase';
+    }
+    const todo = (deServidor || []).length ? deServidor : f;
+    if ($('#falta')) $('#falta').innerHTML = todo.length ? '<div class="aviso av" style="margin-top:10px">Todavía no se puede ' + (d.modo === 'subir' ? 'guardar' : 'generar') + '. Falta: ' + esc(todo.join(', ')) + '.</div>' : '<div class="aviso ok" style="margin-top:10px">Todo listo.</div>';
+    const bt = $('#gen') || $('#guardarI'); if (bt) bt.disabled = todo.length > 0;
+  };
+  pintar();
+};
+
+/* ============================== ARRANQUE ============================== */
+(async () => {
+  let t = null; try { t = sessionStorage.getItem('labs_t'); } catch (x) {}
+  if (t) { S.token = t; try { await iniciar(); return; } catch (e) {} }
+  vistaLogin();
+})();
+</script>
+
+</body>
+</html>
